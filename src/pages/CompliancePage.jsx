@@ -5,7 +5,7 @@ import FaqSection from '../components/FaqSection';
 import { ShieldCheck } from 'lucide-react';
 
 const LAB_EQUIP_MICRO = [
-  { name: 'Laminar Air Flow (LAF) Bench', purpose: 'Class 100 sterile cabinet for culture inoculation and plating.' },
+  { name: 'Laminar Air Flow (LAF) Bench', purpose: 'ISO Class 5 (Class 100) local sterile hood for culture inoculation and plating.' },
   { name: 'Vertical High-Pressure Autoclave', purpose: 'Sterilization of glassware, pipette tips, and nutrient agar media.' },
   { name: 'BOD / Bacteriological Incubator', purpose: 'Precision 37°C and 44°C incubation for total coliform and E. Coli tests.' },
   { name: 'Membrane Filtration Funnel System', purpose: 'Vacuum manifold for 0.45 micron microbiological water retention.' },
@@ -29,8 +29,8 @@ export default function CompliancePage({ onOpenQuote }) {
     "step": [
       {
         "@type": "HowToStep",
-        "name": "Class 100 Microbiology Clean Room Setup",
-        "text": "Install Laminar Air Flow bench, vertical autoclave, and dual 37°C/44°C bacteriological incubators with HEPA filtration."
+        "name": "Aseptic LAF Workbench & Microbiology Room Setup",
+        "text": "Install ISO Class 5 Laminar Air Flow bench, vertical autoclave, and dual 37°C/44°C bacteriological incubators."
       },
       {
         "@type": "HowToStep",
@@ -66,22 +66,22 @@ export default function CompliancePage({ onOpenQuote }) {
         breadcrumbs={breadcrumbs}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
             <ShieldCheck className="w-3.5 h-3.5 text-blue-700" />
-            <span>Regulatory Infrastructure & ISI Mark</span>
+            <span>Regulatory Infrastructure &amp; ISI Mark</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">
-            BIS IS:14543 Compliance & In-House Testing Laboratory Setup
+            BIS IS:14543 Compliance &amp; In-House Testing Laboratory Setup
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            In India, selling packaged drinking water without an ISI Mark license under IS:14543 is prohibited. Vedanta Technologies equips your on-site quality control laboratory with NABL-traceable testing instruments and hygienic zoning blueprints aligned with Bureau of Indian Standards requirements.
+            Selling packaged drinking water in India requires an ISI Mark licence issued to your bottling plant by the Bureau of Indian Standards under IS:14543. Vedanta Technologies supplies the mandatory chemical and microbiological laboratory instruments, calibrated glassware, and zoning floorplans required for plant audit readiness.
           </p>
         </div>
 
         {/* Laboratory Apparatus Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-10">
           {/* Microbiology Lab */}
           <div className="industrial-card p-6 sm:p-8 bg-white border border-slate-200">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100 mb-6">
@@ -128,7 +128,7 @@ export default function CompliancePage({ onOpenQuote }) {
         </div>
 
         {/* Turnkey Lab Callout */}
-        <div className="industrial-card p-6 sm:p-8 bg-slate-50 border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6 mb-16">
+        <div className="industrial-card p-6 sm:p-8 bg-slate-50 border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
           <div className="space-y-2">
             <div className="text-xs font-semibold text-blue-800">
               Model Code: VT-LAB-BIS
@@ -137,19 +137,20 @@ export default function CompliancePage({ onOpenQuote }) {
               Complete Turnkey Testing Laboratory Package
             </h3>
             <p className="text-xs text-slate-600 max-w-xl">
-              Includes complete instruments, NABL calibration certificates, chemical reagents, glassware, SOP logbook templates, and 3-day on-site practical training for your appointed chemist.
+              Includes complete instruments, manufacturer/NABL calibration test reports, chemical reagents, glassware, SOP logbook templates, and 3-day on-site practical training for your appointed chemist.
             </p>
           </div>
 
           <div className="text-right shrink-0">
             <div className="text-2xl font-black text-slate-950 font-mono mb-2">
-              ₹3.5L - ₹5.0L
+              ₹3.50L - ₹5.00L
             </div>
             <button
+              type="button"
               onClick={() => onOpenQuote('VT-LAB-BIS')}
               className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-2.5 px-5 rounded-full shadow-2xs transition-all cursor-pointer"
             >
-              Request Lab Proposal
+              Request Quote
             </button>
           </div>
         </div>

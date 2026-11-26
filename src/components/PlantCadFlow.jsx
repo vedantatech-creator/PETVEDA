@@ -223,7 +223,7 @@ export default function PlantCadFlow({ onOpenQuote, isPagePrimary = false }) {
           <div className="lg:col-span-7 industrial-card p-6 sm:p-7 bg-white border border-slate-200 space-y-5 shadow-xs">
             <div className="flex justify-between items-start border-b border-slate-100 pb-3">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-blue-800 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-blue-800 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                   Engineering Spec Sheet
                 </span>
                 <h4 className="text-lg font-bold text-slate-950 mt-1">
@@ -276,10 +276,10 @@ export default function PlantCadFlow({ onOpenQuote, isPagePrimary = false }) {
             <div className="bg-slate-50 border border-slate-200 p-4 rounded-lg text-xs space-y-1.5 text-slate-700">
               <div className="font-bold text-slate-900 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-blue-700" />
-                Factory Architecture & AutoCAD Zoning Guarantee:
+                Recommended Hygiene Zoning &amp; AutoCAD Floorplan:
               </div>
               <p className="text-slate-600 leading-relaxed text-[11px]">
-                Vedanta provides certified civil AutoCAD floor plans partitioning your factory into <strong>Raw Water Intake</strong>, <strong>Machine Utility Zone</strong>, <strong>Class 10,000 Cleanroom Filling Area</strong>, and <strong>Secondary Packaging & Dispatch Warehouse</strong> in full compliance with BIS inspection audits.
+                Vedanta prepares civil AutoCAD plant layouts partitioning <strong>Raw Water Intake</strong>, <strong>Machine Utility Zone</strong>, <strong>Enclosed Cleanroom Filling Zone (HEPA positive pressure)</strong>, and <strong>Secondary Packaging &amp; Dispatch Warehouse</strong> to align with BIS plant inspection norms.
               </p>
             </div>
 

@@ -23,6 +23,8 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
   const monthlyRevenueLakhs = ((monthlyBottles * wholesalePrice) / 100000).toFixed(1);
   const monthlyProductionCostLakhs = ((monthlyBottles * WATER_500ML_TOTAL_COST) / 100000).toFixed(1);
   const monthlyNetProfitLakhs = ((monthlyBottles * netMarginPerBottle) / 100000).toFixed(1);
+  const fixedOverheadLakhs = Math.max(1.2, Number(((dailyVolume / 25000) * 4.5).toFixed(1)));
+  const estNetEbitdaLakhs = Math.max(0.5, Number(monthlyNetProfitLakhs) * 0.68 - fixedOverheadLakhs).toFixed(1);
 
   return (
     <section id="economics" className={`${hideHeader ? 'py-4 lg:py-6' : 'py-16 lg:py-24 border-b border-slate-200'} bg-slate-50/70`}>
@@ -176,26 +178,44 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
               </div>
             </div>
 
-            {/* Net Profit Banner */}
-            <div className="bg-blue-50 border border-blue-200 p-5 rounded-lg flex flex-col sm:flex-row justify-between items-center gap-4">
-              <div>
-                <span className="text-xs text-blue-900 font-semibold block">
-                  Estimated Monthly Operating Gross Margin
-                </span>
-                <span className="text-slate-600 text-xs">Pre-freight, pre-GST gross surplus (@ ₹{netMarginPerBottle.toFixed(2)}/bottle)</span>
+            {/* Gross Spread & Realistic Net Cashflow Banner */}
+            <div className="bg-blue-50 border border-blue-200 p-5 rounded-lg space-y-3">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                  <span className="text-xs text-blue-950 font-bold block">
+                    Gross Production Contribution (100% Rated Output)
+                  </span>
+                  <span className="text-slate-600 text-[11px]">
+                    Ex-factory spread @ ₹{netMarginPerBottle.toFixed(2)}/bottle before overheads &amp; freight
+                  </span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-black font-mono text-blue-800 whitespace-nowrap">
+                  ₹{monthlyNetProfitLakhs} L<span className="text-xs font-normal text-slate-600 font-sans"> / mo</span>
+                </div>
               </div>
-              <div className="text-3xl font-black font-mono text-blue-800 whitespace-nowrap">
-                ₹{monthlyNetProfitLakhs} L<span className="text-xs font-normal text-slate-600 font-sans"> / mo</span>
+
+              <div className="pt-3 border-t border-blue-200/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                  <span className="text-xs text-slate-900 font-bold block">
+                    Estimated Net Cash Surplus (~68% Ramp Utilization)
+                  </span>
+                  <span className="text-slate-600 text-[11px]">
+                    After ~₹{fixedOverheadLakhs.toFixed(1)}L/mo shed rent, admin/sales payroll, freight &amp; BIS fees
+                  </span>
+                </div>
+                <div className="text-xl font-black font-mono text-emerald-800 whitespace-nowrap">
+                  ~₹{estNetEbitdaLakhs} L<span className="text-xs font-normal text-slate-600 font-sans"> / mo net</span>
+                </div>
               </div>
             </div>
 
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
               <div className="font-bold text-slate-900 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-blue-700" />
-                Indicative Plant Payback Benchmark:
+                Realistic Plant Payback Benchmark:
               </div>
               <p className="text-slate-600 leading-relaxed text-[11px]">
-                At 25,000+ bottles/day, plant capital expenditure is typically recovered in <strong className="text-slate-900">6 to 9 months</strong> of steady commercial distribution (depending on local distribution margin and working-capital cycle).
+                At 25,000 bottles/day (~₹38L–₹48L turnkey CapEx) and ~₹{estNetEbitdaLakhs}L/mo net post-overhead cashflow during commercial ramp, machinery CapEx is typically recovered in <strong className="text-slate-900">6 to 9 months</strong> (excluding working capital and taxes).
               </p>
             </div>
 
@@ -204,7 +224,7 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
               onClick={() => onOpenQuote('FINANCIAL-PLAN')}
               className="w-full py-3.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <span>Request Custom Project Feasibility Report & Quotation</span>
+              <span>Request Plant Proposal</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

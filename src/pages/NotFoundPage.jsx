@@ -65,7 +65,7 @@ export default function NotFoundPage() {
             Turnkey Bottling Plants
           </Link>
           <Link to="/calculator" className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors font-medium">
-            Line Sizer & CapEx Calculator
+            Plant Calculator &amp; CapEx Estimator
           </Link>
           <Link to="/guides" className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors font-medium">
             Buyer Decision Guides

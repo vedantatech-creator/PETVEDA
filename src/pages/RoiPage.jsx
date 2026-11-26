@@ -29,7 +29,7 @@ export default function RoiPage({ onOpenQuote }) {
     <div className="bg-white min-h-screen py-8 sm:py-12 lg:py-16">
       <MetaSEO 
         title="Bottle Profit & ROI Calculator (500ml Manufacturing Cost) | Vedanta Technologies"
-        description="Calculate exact manufacturing cost per bottle (preform, cap, label, power, labor), wholesale selling price, gross margin (~58%), and monthly payback timeline for packaged drinking water plants in India."
+        description="Calculate exact manufacturing cost per bottle (preform, cap, label, power, labor), wholesale selling price, gross margin (~50% pre-overhead), and realistic monthly payback timeline for packaged drinking water plants in India."
         keywords="mineral water bottle manufacturing cost, 500ml water bottle profit margin, packaged drinking water plant ROI, preform cost calculator, Vedanta Technologies"
         canonicalUrl="https://vedantatechnologies.in/roi"
         schemaData={roiSchema}
@@ -79,7 +79,7 @@ export default function RoiPage({ onOpenQuote }) {
                 Machinery Sizing
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-slate-950">
-                Bottling Line Sizer & Utility Estimator
+                Plant Calculator & Utility Estimator
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Determine the exact PET stretch blow moulder (2K to 8K BPH), RFC monoblock filling speed, compressor CFM, and power requirements for this volume.
@@ -91,7 +91,7 @@ export default function RoiPage({ onOpenQuote }) {
                 to="/calculator"
                 className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-800"
               >
-                <span>Launch Bottling Line Sizer</span>
+                <span>Open Plant Calculator</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

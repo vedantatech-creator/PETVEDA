@@ -74,7 +74,7 @@ const ARTICLES = [
                 <tr className="bg-white">
                   <td className="p-2 border border-slate-200 font-semibold text-slate-900">Rejection Rate</td>
                   <td className="p-2 border border-slate-200 text-slate-700">2% - 4% (human timing error)</td>
-                  <td className="p-2 border border-slate-200 text-blue-800 font-bold">&lt; 0.2% (PLC synchronized)</td>
+                  <td className="p-2 border border-slate-200 text-blue-800 font-bold">~0.3% - 0.5% typical (Servo PLC)</td>
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-2 border border-slate-200 font-semibold text-slate-900">Air Consumption</td>

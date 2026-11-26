@@ -8,14 +8,9 @@ export default function PricingDisclaimer({ className = '' }) {
         <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-700 shrink-0 mt-0.5">
           <ShieldAlert className="w-4 h-4" />
         </div>
-        <div className="space-y-1 leading-relaxed">
-          <p className="font-semibold text-slate-800">
-            • Clause 1: Displayed machinery and turnkey plant prices are indicative factory benchmarks and are subject to revision based on raw material costs, component availability, and specific bottle/mold customization.
-          </p>
-          <p className="text-slate-500">
-            • Clause 2: Please submit a direct inquiry or contact our sales engineering desk for a verified commercial quotation before finalizing orders or relying on pricing.
-          </p>
-        </div>
+        <p className="leading-relaxed text-slate-700">
+          <strong className="text-slate-900">Indicative Factory Pricing Note:</strong> Listed prices exclude 18% GST and custom mould/chiller configurations; confirm exact specifications and current dispatch pricing via an itemized quotation before order commitment.
+        </p>
       </div>
     </div>
   );

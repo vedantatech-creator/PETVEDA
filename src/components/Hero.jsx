@@ -54,7 +54,7 @@ export default function Hero({ onOpenQuote, onExploreMachines, onOpenCalculator 
               </div>
               <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 p-2.5 rounded-lg">
                 <Gauge className="w-4 h-4 text-blue-700 shrink-0" />
-                <span className="font-medium">25% Air Energy Recovery</span>
+                <span className="font-medium">Up to 25% Air Recovery</span>
               </div>
             </div>
 
@@ -116,7 +116,7 @@ export default function Hero({ onOpenQuote, onExploreMachines, onOpenCalculator 
                   <div className="text-sm font-black text-slate-950 font-mono">
                     ₹16.5L - ₹22.0L
                   </div>
-                  <div className="text-[10px] text-slate-500 font-mono">
+                  <div className="text-[11px] text-slate-600 font-mono">
                     + 18% GST (HSN 84773000)
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export default function Hero({ onOpenQuote, onExploreMachines, onOpenCalculator 
                 <div className="absolute top-2.5 left-2.5 bg-white/95 px-2.5 py-1 rounded text-[11px] text-slate-700 font-mono font-bold border border-slate-200 shadow-2xs">
                   Speed: 4,800 BPH
                 </div>
-                <div className="absolute bottom-2.5 right-2.5 bg-blue-700 text-white px-2 py-0.5 rounded text-[10px] font-mono font-semibold">
+                <div className="absolute bottom-2.5 right-2.5 bg-blue-700 text-white px-2 py-0.5 rounded text-[11px] font-mono font-semibold">
                   100ml - 2000ml
                 </div>
               </div>

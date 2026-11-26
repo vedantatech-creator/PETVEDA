@@ -123,7 +123,7 @@ export default function Navbar({ onOpenQuote }) {
             <div className="text-[13px] sm:text-sm uppercase tracking-tight text-slate-950 font-bold font-sans leading-none">
               {VEDANTA_INFO.brandName}
             </div>
-            <div className="text-[10px] uppercase tracking-wider text-slate-600 font-medium font-mono mt-0.5">
+            <div className="text-[11px] uppercase tracking-wider text-slate-600 font-medium font-mono mt-0.5">
               {VEDANTA_INFO.shortTag}
             </div>
           </div>

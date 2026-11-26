@@ -16,6 +16,13 @@ import { VEDANTA_CATALOG } from '../data/catalog';
 import ScrollReveal, { StaggerGrid } from '../components/ScrollReveal';
 import PricingDisclaimer from '../components/PricingDisclaimer';
 
+function getCompareGroup(prod) {
+  const c = (prod?.category || '').toLowerCase();
+  if (c.includes('blow')) return 'PET Blow Moulders';
+  if (c.includes('turnkey')) return 'Turnkey Bottling Plants';
+  return 'Downstream, Utilities & Lab';
+}
+
 function matchesCategory(prod, catId) {
   if (!catId || catId === 'all') return true;
   const catLower = prod.category.toLowerCase();
@@ -89,9 +96,20 @@ export default function MachinesPage({ onOpenQuote }) {
     setSearchParams(next);
   };
 
+  const activeCompareGroup =
+    compareCodes.length > 0
+      ? getCompareGroup(VEDANTA_CATALOG.find((p) => p.model_code === compareCodes[0]))
+      : null;
+
   const toggleCompare = (modelCode) => {
+    const target = VEDANTA_CATALOG.find((p) => p.model_code === modelCode);
+    const targetGroup = getCompareGroup(target);
     setCompareCodes((prev) => {
       if (prev.includes(modelCode)) return prev.filter((c) => c !== modelCode);
+      if (prev.length > 0) {
+        const firstGroup = getCompareGroup(VEDANTA_CATALOG.find((p) => p.model_code === prev[0]));
+        if (targetGroup !== firstGroup) return prev;
+      }
       if (prev.length >= 3) return [...prev.slice(1), modelCode];
       return [...prev, modelCode];
     });
@@ -273,15 +291,25 @@ export default function MachinesPage({ onOpenQuote }) {
           <span className="font-semibold text-slate-800">
             Showing <span className="font-mono text-blue-800 font-bold">{sorted.length}</span> {activeCategory === 'all' ? 'models' : activeCategory}
           </span>
-          <button
-            type="button"
-            onClick={scrollToFilterBar}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-semibold border border-slate-300 text-[11px] cursor-pointer"
-          >
-            <SlidersHorizontal className="w-3 h-3 text-blue-700" />
-            <span>Filter & Sort</span>
-            <ArrowUp className="w-3 h-3" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={scrollToFilterBar}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-semibold border border-slate-300 text-[11px] cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3 h-3 text-blue-700" />
+              <span>Filters</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll back to top"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 font-semibold border border-slate-300 text-[11px] cursor-pointer"
+            >
+              <ArrowUp className="w-3 h-3" />
+              <span>Top</span>
+            </button>
+          </div>
         </div>
 
         {/* FILTER & SORT CONTROLS */}
@@ -381,124 +409,158 @@ export default function MachinesPage({ onOpenQuote }) {
           </div>
         </div>
 
-        {/* FULL MACHINERY LISTING */}
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
-          {sorted.map((prod) => {
-            const isSelected = compareCodes.includes(prod.model_code);
-            return (
-              <div
-                key={prod.model_code}
-                className={`group bg-white border rounded-2xl p-5 flex flex-col justify-between hover:border-blue-700 hover:shadow-md hover:-translate-y-1 transition-all duration-200 shadow-2xs h-full ${
-                  isSelected ? 'border-blue-700 ring-1 ring-blue-700/30' : 'border-slate-200'
-                }`}
-              >
-                <div>
-                  <div className="h-52 bg-white rounded-xl p-3 mb-4 flex items-center justify-center relative overflow-hidden border border-slate-200/80">
-                    <img
-                      src={prod.image}
-                      alt={`Vedanta Technologies ${prod.name} ${prod.model_code}`}
-                      width="380"
-                      height="208"
-                      loading="lazy"
-                      className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 ease-out"
-                    />
-                    <div className="absolute top-3 left-3 bg-white px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold text-slate-800 border border-slate-200 shadow-2xs">
-                      {prod.model_code}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => toggleCompare(prod.model_code)}
-                      aria-pressed={isSelected}
-                      className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer inline-flex items-center gap-1 ${
-                        isSelected
-                          ? 'bg-blue-700 text-white border-blue-700'
-                          : 'bg-white/95 text-slate-700 border-slate-300 hover:bg-slate-100'
-                      }`}
-                    >
-                      {isSelected ? <Check className="w-3 h-3" /> : <GitCompareArrows className="w-3 h-3" />}
-                      <span>{isSelected ? 'Selected' : 'Compare'}</span>
-                    </button>
-                  </div>
+        {/* FULL MACHINERY LISTING (Grouped cleanly by category when default view is active) */}
+        {(() => {
+          const showGrouped = activeCategory === 'all' && searchTerm.trim() === '' && sortBy === 'default';
+          const sections = showGrouped
+            ? [
+                { title: 'PET Blow Moulding Machines', items: sorted.filter((p) => getCompareGroup(p) === 'PET Blow Moulders') },
+                { title: 'Turnkey Water & Beverage Plants', items: sorted.filter((p) => getCompareGroup(p) === 'Turnkey Bottling Plants') },
+                { title: 'Downstream Packaging, Utilities & Lab', items: sorted.filter((p) => getCompareGroup(p) === 'Downstream, Utilities & Lab') }
+              ].filter((sec) => sec.items.length > 0)
+            : [{ title: null, items: sorted }];
 
-                  <div className="space-y-1 mb-4">
-                    <span className="text-[11px] font-mono text-slate-600 uppercase block font-semibold">
-                      {prod.series}
-                    </span>
-                    <h2 className="text-base font-bold text-slate-950 leading-snug">{prod.name}</h2>
-                    <div className="pt-2">
-                      <span className="text-[11px] text-slate-600 uppercase font-mono block">Indicative Ex-Factory:</span>
-                      <span className="text-lg font-black text-slate-950 font-mono whitespace-nowrap">
-                        {prod.price_indicative}
-                      </span>
-                      <span className="block text-[11px] text-slate-600 font-mono mt-0.5">
-                        Excludes 18% GST • Lead time: {prod.lead_time_days}
+          return (
+            <div className="space-y-10 mb-14">
+              {sections.map((section, secIdx) => (
+                <div key={section.title || secIdx}>
+                  {section.title && (
+                    <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-5">
+                      <h2 className="text-base sm:text-lg font-extrabold text-slate-950 tracking-tight">
+                        {section.title}
+                      </h2>
+                      <span className="text-xs font-mono font-semibold text-slate-600">
+                        {section.items.length} {section.items.length === 1 ? 'Model' : 'Models'}
                       </span>
                     </div>
-                  </div>
+                  )}
+                  <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {section.items.map((prod) => {
+                      const isSelected = compareCodes.includes(prod.model_code);
+                      const groupMismatch = Boolean(activeCompareGroup && getCompareGroup(prod) !== activeCompareGroup && !isSelected);
+                      return (
+                        <div
+                          key={prod.model_code}
+                          className={`group bg-white border rounded-2xl p-5 flex flex-col justify-between hover:border-blue-700 hover:shadow-md hover:-translate-y-1 transition-all duration-200 shadow-2xs h-full ${
+                            isSelected ? 'border-blue-700 ring-1 ring-blue-700/30' : 'border-slate-200'
+                          }`}
+                        >
+                          <div>
+                            <div className="h-52 bg-white rounded-xl p-3 mb-4 flex items-center justify-center relative overflow-hidden border border-slate-200/80">
+                              <img
+                                src={prod.image}
+                                alt={`Vedanta Technologies ${prod.name} ${prod.model_code}`}
+                                width="380"
+                                height="208"
+                                loading="lazy"
+                                className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 ease-out"
+                              />
+                              <div className="absolute top-3 left-3 bg-white px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold text-slate-800 border border-slate-200 shadow-2xs">
+                                {prod.model_code}
+                              </div>
+                              <button
+                                type="button"
+                                disabled={groupMismatch}
+                                onClick={() => toggleCompare(prod.model_code)}
+                                aria-pressed={isSelected}
+                                title={groupMismatch ? `Compare is scoped to ${activeCompareGroup}` : 'Add to side-by-side comparison'}
+                                className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors inline-flex items-center gap-1 ${
+                                  groupMismatch
+                                    ? 'bg-slate-100 text-slate-500 border-slate-200 opacity-65 cursor-not-allowed'
+                                    : isSelected
+                                      ? 'bg-blue-700 text-white border-blue-700 cursor-pointer'
+                                      : 'bg-white/95 text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'
+                                }`}
+                              >
+                                {isSelected ? <Check className="w-3 h-3" /> : <GitCompareArrows className="w-3 h-3" />}
+                                <span>{isSelected ? 'Selected' : 'Compare'}</span>
+                              </button>
+                            </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs mb-4">
-                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                      <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">Capacity</span>
-                      <span className="text-slate-900 font-bold font-mono text-xs block truncate">
-                        {prod.bph_numeric
-                          ? `${prod.bph_numeric.toLocaleString()} BPH`
-                          : prod.production_capacity_bph
-                            ? prod.production_capacity_bph.split('(')[0]
-                            : 'Line Rated'}
-                      </span>
-                    </div>
+                            <div className="space-y-1 mb-4">
+                              <span className="text-[11px] font-mono text-slate-600 uppercase block font-semibold">
+                                {prod.series}
+                              </span>
+                              <h2 className="text-base font-bold text-slate-950 leading-snug">{prod.name}</h2>
+                              <div className="pt-2">
+                                <span className="text-[11px] text-slate-600 uppercase font-mono block">Indicative Ex-Factory:</span>
+                                <span className="text-lg font-black text-slate-950 font-mono whitespace-nowrap">
+                                  {prod.price_indicative}
+                                </span>
+                                <span className="block text-[11px] text-slate-600 font-mono mt-0.5">
+                                  Excludes 18% GST • Lead time: {prod.lead_time_days}
+                                </span>
+                              </div>
+                            </div>
 
-                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                      <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">Power Load</span>
-                      <span className="text-blue-800 font-bold font-mono text-xs block truncate">
-                        {prod.power_kw_numeric ? `${prod.power_kw_numeric} kW` : prod.total_connected_load_kw || 'Custom'}
-                      </span>
-                    </div>
+                            <div className="grid grid-cols-2 gap-2 text-xs mb-4">
+                              <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">Capacity</span>
+                                <span className="text-slate-900 font-bold font-mono text-xs block leading-snug">
+                                  {prod.bph_numeric
+                                    ? `${prod.bph_numeric.toLocaleString()} BPH`
+                                    : prod.production_capacity_bph
+                                      ? prod.production_capacity_bph.split('(')[0]
+                                      : 'Line Rated'}
+                                </span>
+                              </div>
 
-                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                      <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">
-                        {prod.container_volume_range ? 'Volume' : 'Scope'}
-                      </span>
-                      <span className="text-slate-900 font-bold font-mono text-xs truncate block">
-                        {prod.container_volume_range
-                          ? prod.container_volume_range.split('(')[0]
-                          : prod.automation_grade}
-                      </span>
-                    </div>
+                              <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">Power Load</span>
+                                <span className="text-blue-800 font-bold font-mono text-xs block leading-snug">
+                                  {prod.power_kw_numeric ? `${prod.power_kw_numeric} kW` : prod.total_connected_load_kw || 'Custom'}
+                                </span>
+                              </div>
 
-                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                      <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">
-                        {prod.chiller_requirement_tr ? 'Cooling' : 'Category'}
-                      </span>
-                      <span className="text-slate-900 font-bold font-mono text-xs truncate block">
-                        {prod.chiller_requirement_tr || prod.sub_category.split(' ')[0]}
-                      </span>
-                    </div>
-                  </div>
+                              <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">
+                                  {prod.container_volume_range ? 'Volume' : 'Scope'}
+                                </span>
+                                <span className="text-slate-900 font-bold font-mono text-xs block leading-snug">
+                                  {prod.container_volume_range
+                                    ? prod.container_volume_range.split('(')[0]
+                                    : prod.automation_grade}
+                                </span>
+                              </div>
+
+                              <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <span className="text-[11px] text-slate-600 block font-mono uppercase font-semibold">
+                                  {prod.chiller_requirement_tr ? 'Cooling' : 'Category'}
+                                </span>
+                                <span className="text-slate-900 font-bold font-mono text-xs block leading-snug">
+                                  {prod.chiller_requirement_tr || prod.sub_category.split(' ')[0]}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 mt-auto">
+                            <Link
+                              to={`/machine/${prod.slug}`}
+                              className="w-full flex items-center justify-center gap-1 bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-xs py-2.5 rounded-full border border-slate-300 transition-all shadow-2xs"
+                            >
+                              <span>View Specs</span>
+                              <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+                            </Link>
+
+                            <button
+                              type="button"
+                              onClick={() => onOpenQuote(prod.model_code)}
+                              className="w-full flex items-center justify-center gap-1 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-semibold text-xs py-2.5 rounded-full transition-all shadow-2xs cursor-pointer"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              <span>Request Quote</span>
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </StaggerGrid>
                 </div>
-
-                <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 mt-auto">
-                  <Link
-                    to={`/machine/${prod.slug}`}
-                    className="w-full flex items-center justify-center gap-1 bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-xs py-2 rounded-full border border-slate-300 transition-all shadow-2xs"
-                  >
-                    <span>View Specs</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-                  </Link>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenQuote(prod.model_code)}
-                    className="w-full flex items-center justify-center gap-1 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-semibold text-xs py-2 rounded-full transition-all shadow-2xs cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>Request Quote</span>
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </StaggerGrid>
+              ))}
+            </div>
+          );
+        })()}
 
         {sorted.length === 0 && (
           <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200 text-slate-600 mb-14">
@@ -573,6 +635,13 @@ export default function MachinesPage({ onOpenQuote }) {
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              onClick={() => setCompareCodes([])}
+              className="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer border border-slate-700"
+            >
+              Clear
+            </button>
             {compareCodes.length >= 2 && (
               <button
                 type="button"

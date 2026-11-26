@@ -25,7 +25,7 @@ export const VEDANTA_FAQS = [
   {
     category: "Compliance & BIS",
     question: "What laboratory equipment is mandatory for BIS IS:14543 mineral water certification?",
-    answer: "Under Bureau of Indian Standards IS:14543 (Packaged Drinking Water), every licensed plant must maintain an on-site physical, chemical, and microbiological testing laboratory. Mandatory equipment includes: Laminar Air Flow bench (Class 100), Autoclave, B.O.D. Incubator, Bacteriological Incubator, Colony Counter, Turbidity Meter, pH Meter, TDS Meter, Spectrophotometer, and NABL-traceable glassware. Vedanta supplies pre-configured turnkey BIS laboratory packages."
+    answer: "Under Bureau of Indian Standards IS:14543 (Packaged Drinking Water), every licensed plant must maintain an on-site physical, chemical, and microbiological testing laboratory. Mandatory equipment includes: Laminar Air Flow bench (ISO Class 5 / Class 100 local zone), Autoclave, B.O.D. Incubator, Bacteriological Incubator, Colony Counter, Turbidity Meter, pH Meter, TDS Meter, Spectrophotometer, and NABL-traceable glassware. Vedanta supplies turnkey BIS laboratory equipment packages (BIS licence is issued by BIS after inspection)."
   },
   {
     category: "Operations & Tooling",

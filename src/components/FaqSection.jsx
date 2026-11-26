@@ -112,7 +112,7 @@ export default function FaqSection({ onOpenQuote, limit, preferredCategories, hi
                   onClick={() => onOpenQuote()}
                   className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
                 >
-                  Request Plant Quote
+                  Request Proposal
                 </button>
               )}
               {!hideContactLink && (
@@ -120,7 +120,7 @@ export default function FaqSection({ onOpenQuote, limit, preferredCategories, hi
                   to="/contact"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  Contact Engineering <ArrowRight className="w-4 h-4" />
+                  Request Quote <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
             </div>

@@ -89,7 +89,7 @@ const staticPages = [
   },
   {
     path: '/calculator',
-    title: 'Bottling Plant Sizer, CapEx & Power Utility Estimator',
+    title: 'Bottling Plant Calculator & Power Utility Estimator',
     description: 'Calculate blow moulding machine capacity, RFC speed, electrical load (kW), compressor CFM, and floor space for packaged water and beverage plants.',
     image: '/images/products/vt_blow_a4_oem_v2.jpg'
   },

@@ -20,13 +20,13 @@ export default function CalculatorPage({ onOpenQuote }) {
 
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Bottling Line Sizer", path: "/calculator" }
+    { name: "Plant Calculator", path: "/calculator" }
   ];
 
   return (
     <div className="bg-white min-h-screen py-8 sm:py-12 lg:py-16">
       <MetaSEO 
-        title="Interactive Bottling Line Sizer & Utility Estimator | Vedanta Technologies"
+        title="Bottling Plant Calculator & Utility Estimator | Vedanta Technologies"
         description="Calculate exact blow moulding machinery, RFC filling speeds, connected power load (kW), high-pressure compressor CFM, and factory floor space for packaged water and beverage bottling plants."
         keywords="bottling plant machinery sizer, pet blow moulding machine sizing, mineral water plant power requirement, compressor CFM calculator, Vedanta Technologies Vasai"
         canonicalUrl="https://vedantatechnologies.in/calculator"

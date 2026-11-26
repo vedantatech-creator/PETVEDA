@@ -29,7 +29,7 @@ export default function MobileBottomNav({ onOpenQuote }) {
           }`}
         >
           <Layers className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] font-medium tracking-tight">Machines</span>
+          <span className="text-[11px] font-medium tracking-tight">Machines</span>
         </Link>
 
         {/* WhatsApp Direct */}
@@ -40,7 +40,7 @@ export default function MobileBottomNav({ onOpenQuote }) {
           className="flex flex-col items-center justify-center py-1 px-1 text-emerald-700 hover:text-emerald-800 rounded-xl transition-colors"
         >
           <MessageSquare className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] font-medium tracking-tight">WhatsApp</span>
+          <span className="text-[11px] font-medium tracking-tight">WhatsApp</span>
         </a>
 
         {/* Direct Call to Factory Sales */}
@@ -49,7 +49,7 @@ export default function MobileBottomNav({ onOpenQuote }) {
           className="flex flex-col items-center justify-center py-1 px-1 text-slate-700 hover:text-blue-700 rounded-xl transition-colors"
         >
           <Phone className="w-5 h-5 mb-0.5 text-blue-700" />
-          <span className="text-[10px] font-medium tracking-tight">Call Sales</span>
+          <span className="text-[11px] font-medium tracking-tight">Call Sales</span>
         </a>
 
         {/* Instant Quote Button */}
@@ -59,7 +59,7 @@ export default function MobileBottomNav({ onOpenQuote }) {
           className="flex flex-col items-center justify-center py-1 px-1 text-white bg-blue-700 hover:bg-blue-800 rounded-xl font-semibold shadow-2xs transition-transform active:scale-95 cursor-pointer"
         >
           <FileText className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] font-semibold tracking-tight">Get Quote</span>
+          <span className="text-[11px] font-semibold tracking-tight">Get Quote</span>
         </button>
       </div>
     </nav>

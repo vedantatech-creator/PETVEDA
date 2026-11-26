@@ -36,7 +36,7 @@ export default function Footer({ onOpenQuote }) {
                 <span className="text-base font-black text-slate-950 tracking-tight font-sans uppercase block">
                   VEDANTA TECHNOLOGIES
                 </span>
-                <div className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">
+                <div className="text-[11px] text-slate-600 font-mono uppercase tracking-wider">
                   Industrial Machinery OEM
                 </div>
               </div>
@@ -112,7 +112,7 @@ export default function Footer({ onOpenQuote }) {
               </li>
               <li>
                 <Link to="/calculator" className="hover:text-blue-700 transition-colors">
-                  Line Sizer & CapEx Calculator
+                  Plant Calculator &amp; CapEx Estimator
                 </Link>
               </li>
               <li>

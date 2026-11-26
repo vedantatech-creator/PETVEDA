@@ -22,7 +22,7 @@ const HERO_ROTATING_PHRASES = [
   'Flawless Bottling Automation.',
   'Servo Linear Precision.',
   '4,800 BPH Cycle Stability.',
-  '25% Air Energy Recovery.',
+  'Up to 25% Air Recovery.',
   'Turnkey BIS Readiness.'
 ];
 
@@ -226,9 +226,9 @@ export default function Home({ onOpenQuote }) {
                 <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center mb-3 sm:mb-4">
                   <Cpu className="w-5 h-5 text-blue-700" />
                 </div>
-                <h3 className="text-base font-bold text-slate-950 mb-1.5">25% Air Recovery</h3>
+                <h3 className="text-base font-bold text-slate-950 mb-1.5">Up to 25% Air Recovery</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Standard integrated air recycling systems channel 30-bar exhaust back to low-pressure pneumatic strokes.
+                  Optional integrated air recycling manifolds channel 30-bar exhaust back to low-pressure pneumatic circuits.
                 </p>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function Home({ onOpenQuote }) {
                 </div>
                 <h3 className="text-base font-bold text-slate-950 mb-1.5">BIS IS:14543 Ready</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Turnkey compliance with food-grade SS304/SS316 fluid paths, laminar flow capping zones, and in-house laboratory equipment.
+                  Conforming food-grade SS304/SS316 fluid paths, laminar flow capping zones, and in-house laboratory equipment setups.
                 </p>
               </div>
             </div>
@@ -252,7 +252,7 @@ export default function Home({ onOpenQuote }) {
                 </div>
                 <h3 className="text-base font-bold text-slate-950 mb-1.5">Vasai Manufacturing</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Direct OEM factory pricing with no middleman markup, genuine spare parts in stock, and nationwide technician support.
+                  Direct Vasai OEM factory sales, genuine spare parts stocked in-house, and Pan-India commissioning technicians.
                 </p>
               </div>
             </div>
@@ -298,7 +298,7 @@ export default function Home({ onOpenQuote }) {
                       loading="lazy"
                       className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 ease-out"
                     />
-                    <div className="absolute top-2.5 left-2.5 bg-white/95 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold text-slate-700 border border-slate-200">
+                    <div className="absolute top-2.5 left-2.5 bg-white/95 px-2 py-0.5 rounded-full text-[11px] font-mono font-bold text-slate-700 border border-slate-200">
                       {prod.model_code}
                     </div>
                   </div>
@@ -370,7 +370,7 @@ export default function Home({ onOpenQuote }) {
                   to="/calculator"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-semibold text-xs sm:text-sm py-3 px-5 sm:px-6 rounded-full shadow-sm transition-all text-center"
                 >
-                  <span>Launch Line Sizer Tool</span>
+                  <span>Open Plant Calculator</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 

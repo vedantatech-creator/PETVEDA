@@ -77,17 +77,18 @@ export default function App() {
           />
         )}
 
-        {/* Desktop Floating WhatsApp Icon Button (stays cleanly inside outer gutter) */}
+        {/* Desktop Floating WhatsApp Support Pill (hidden on mobile where sticky bar provides WhatsApp) */}
         <aside aria-label="Desktop Quick WhatsApp" className="hidden lg:flex fixed bottom-5 right-5 z-40 items-end">
           <a
             href="https://wa.me/918850848971?text=Hello%20Vedanta%20Technologies,%20I%20am%20interested%20in%20PET%20Blow%20Moulding%20Machines%20and%20Turnkey%20Bottling%20Plants.%20Please%20share%20quotation."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-12 h-12 flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-lg transition-all hover:scale-105"
-            title="WhatsApp Support (+91 8850848971)"
-            aria-label="WhatsApp Support"
+            className="h-11 px-4 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-lg transition-all hover:scale-105 text-xs font-semibold"
+            title="Chat on WhatsApp (+91 8850848971)"
+            aria-label="Chat on WhatsApp (+91 8850848971)"
           >
-            <MessageSquare className="w-5 h-5 text-white" />
+            <MessageSquare className="w-4 h-4 text-white shrink-0" />
+            <span>WhatsApp</span>
           </a>
         </aside>
 

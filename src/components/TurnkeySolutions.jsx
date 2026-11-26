@@ -172,15 +172,16 @@ export default function TurnkeySolutions({ onOpenQuote }) {
               </div>
 
               <button
+                type="button"
                 onClick={() => onOpenQuote(pkg.code)}
-                className={`w-full flex items-center justify-center gap-2 font-semibold text-xs py-3 rounded-lg transition-all ${
+                className={`w-full flex items-center justify-center gap-2 font-semibold text-xs py-3 rounded-lg transition-all cursor-pointer ${
                   idx === 1
                     ? 'bg-blue-700 hover:bg-blue-800 text-white shadow-sm'
                     : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 shadow-2xs'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Request Project Proposal & CAD Layout</span>
+                <span>Request Plant Proposal</span>
               </button>
             </div>
           ))}

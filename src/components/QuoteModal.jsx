@@ -319,7 +319,7 @@ Timestamp: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                   name="modelCode"
                   value={formData.modelCode}
                   onChange={(e) => setFormData({ ...formData, modelCode: e.target.value })}
-                  className="w-full bg-white border border-slate-300 rounded-xl pl-3 pr-8 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 font-mono cursor-pointer shadow-2xs truncate"
+                  className="w-full bg-white border border-slate-300 rounded-xl pl-3 pr-8 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 font-mono cursor-pointer shadow-2xs"
                 >
                   <optgroup label="Machinery & Turnkey Models">
                     {VEDANTA_CATALOG.map((m) => (
@@ -347,13 +347,13 @@ Timestamp: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                   name="dailyTarget"
                   value={formData.dailyTarget}
                   onChange={(e) => setFormData({ ...formData, dailyTarget: e.target.value })}
-                  className="w-full bg-white border border-slate-300 rounded-xl pl-3 pr-8 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 cursor-pointer shadow-2xs truncate"
+                  className="w-full bg-white border border-slate-300 rounded-xl pl-3 pr-8 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 cursor-pointer shadow-2xs"
                 >
-                  <option value="10,000 Bottles/Day">Up to 10,000 Bottles/Day</option>
-                  <option value="25,000 Bottles/Day">20,000 - 30,000 Bottles/Day (40 BPM)</option>
-                  <option value="50,000 Bottles/Day">40,000 - 60,000 Bottles/Day (60-80 BPM)</option>
-                  <option value="100,000+ Bottles/Day">100,000+ Bottles/Day (120+ BPM)</option>
-                  <option value="500 - 2,000 Jars/Day">500 - 2,000 × 20L Water Jars/Day</option>
+                  <option value="10,000 Bottles/Day">10,000 / Day (Startup)</option>
+                  <option value="25,000 Bottles/Day">25,000 / Day (40 BPM)</option>
+                  <option value="50,000 Bottles/Day">50,000 / Day (60–80 BPM)</option>
+                  <option value="100,000+ Bottles/Day">100,000+ / Day (120+ BPM)</option>
+                  <option value="500 - 2,000 Jars/Day">500–2,000 × 20L Jars/Day</option>
                 </select>
               </div>
             </div>

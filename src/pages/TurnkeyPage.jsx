@@ -142,7 +142,7 @@ export default function TurnkeyPage({ onOpenQuote }) {
             Turnkey Packaged Drinking Water & CSD Bottling Plants
           </h1>
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-slate-600 leading-relaxed">
-            From raw borehole water filtration to boxed, palletized commercial bottles. 100% BIS IS:14543 turnkey compliance with guaranteed production speed.
+            From raw borehole water filtration to packaged commercial bottles. Turnkey machinery &amp; QC lab setups configured for BIS IS:14543 plant compliance (BIS ISI license is granted to the bottling licensee after statutory audit).
           </p>
         </div>
 
@@ -172,11 +172,11 @@ export default function TurnkeyPage({ onOpenQuote }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 p-3.5 sm:p-4 bg-slate-50 rounded-xl border border-slate-200 group-hover:border-slate-300 mb-4 sm:mb-6 text-xs transition-colors">
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-mono block">Rated Speed:</span>
+                    <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Rated Speed:</span>
                     <span className="text-slate-900 font-bold font-mono text-xs sm:text-sm">{pkg.speed}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-mono block">Indicative Cost:</span>
+                    <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Indicative Cost:</span>
                     <span className="text-blue-800 font-bold font-mono text-xs sm:text-sm">{pkg.price}</span>
                   </div>
                 </div>
@@ -195,11 +195,12 @@ export default function TurnkeyPage({ onOpenQuote }) {
               </div>
 
               <button
+                type="button"
                 onClick={() => onOpenQuote(pkg.code)}
                 className="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 active:scale-[0.98] text-white font-semibold text-xs py-3 rounded-full shadow-2xs hover:shadow-xs transition-all cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Request Project Proposal & CAD Layout</span>
+                <span>Request Plant Proposal</span>
               </button>
             </div>
           ))}

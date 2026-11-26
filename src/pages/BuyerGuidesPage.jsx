@@ -81,7 +81,7 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
             PET Blow Moulding & Water Plant Buyer Guides.
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Written directly from our shop-floor engineering data in Vasai, Maharashtra. No marketing fluff, no theoretical estimates—just real capital requirements, power loads, and operating costs.
+            Compiled from Vasai shop-floor engineering specifications covering capital requirements, utility power loads, and transparent unit-cost assumptions.
           </p>
         </div>
 
@@ -133,27 +133,27 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
               {/* 2. Key Metric Scorecard */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Output Speed</span>
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Output Speed</span>
                   <span className="text-base sm:text-lg font-black text-slate-900 font-mono mt-0.5 block">
                     1,200 vs 4,800 BPH
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Semi S2: 1,200 | Auto A4: 4,800 BPH</span>
+                  <span className="text-[11px] text-slate-600 font-mono mt-0.5 block">Semi S2: up to 1,200 | Auto A4: up to 4,800 BPH</span>
                 </div>
 
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Connected Power</span>
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Connected Power</span>
                   <span className="text-base sm:text-lg font-black text-blue-800 font-mono mt-0.5 block">
-                    14 kW vs 36 kW
+                    12 kW vs 36 kW
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">20 HP vs 45 HP Sanctioned</span>
+                  <span className="text-[11px] text-slate-600 font-mono mt-0.5 block">20 HP vs 45 HP Sanctioned</span>
                 </div>
 
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Machinery CapEx</span>
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Machinery CapEx</span>
                   <span className="text-base sm:text-lg font-black text-slate-900 font-mono mt-0.5 block">
-                    ₹3.5L vs ₹16.5L
+                    ₹3.50L vs ₹16.5L
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Ex-factory benchmark rates</span>
+                  <span className="text-[11px] text-slate-600 font-mono mt-0.5 block">VT-BLOW-S2 benchmark (S2-AD from ₹3.00L)</span>
                 </div>
               </div>
 
@@ -182,22 +182,22 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                       <td className="p-3 text-slate-600">Saves ₹18,000/month operator wages on Auto</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-900">Defect & Rejection Rate</td>
+                      <td className="p-3 font-semibold text-slate-900">Defect &amp; Rejection Rate</td>
                       <td className="p-3 font-mono">1.5% - 3.0% (Manual timing)</td>
-                      <td className="p-3 font-mono font-bold text-emerald-700">&lt; 0.2% (Infrared PID + Servo)</td>
-                      <td className="p-3 text-slate-600">Consistent bottle wall distribution and zero parting flash</td>
+                      <td className="p-3 font-mono font-bold text-emerald-700">~0.3% - 0.5% typical (Servo PID)</td>
+                      <td className="p-3 text-slate-600">Consistent bottle wall distribution and minimal parting flash</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Blowing Air Pressure</td>
                       <td className="p-3 font-mono">20 - 25 Bar</td>
                       <td className="p-3 font-mono">28 - 35 Bar (with Air Recovery)</td>
-                      <td className="p-3 text-slate-600">Auto recycles 25% compressed air back to low-pressure</td>
+                      <td className="p-3 text-slate-600">Optional recovery recycles up to 25% exhaust air to low-pressure stages</td>
                     </tr>
                     <tr className="bg-slate-50 font-bold">
                       <td className="p-3 text-slate-900">Indicative Machine Cost</td>
-                      <td className="p-3 font-mono text-slate-900">₹3,00,000 - ₹4,50,000</td>
+                      <td className="p-3 font-mono text-slate-900">₹3,50,000 - ₹4,50,000 (S2-AD ₹3,00,000)</td>
                       <td className="p-3 font-mono text-blue-900">₹16,50,000 - ₹22,00,000</td>
-                      <td className="p-3 text-blue-900">Low upfront barrier vs long-term automation</td>
+                      <td className="p-3 text-blue-900">Low upfront barrier vs high-volume automation</td>
                     </tr>
                   </tbody>
                 </table>
@@ -228,25 +228,26 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
               {/* 5. Standardized Dual-Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
+                  type="button"
                   onClick={() => onOpenQuote('VT-BLOW-S2')}
                   className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer shadow-sm"
                 >
-                  Request Itemized Quotation for Both Models
+                  Request Quote
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleWhatsApp('Semi vs Auto Machinery Comparison')}
                   className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-white" />
-                  <span>Discuss Sizing with Engineer on WhatsApp</span>
+                  <span>WhatsApp Sales Desk</span>
                 </button>
               </div>
 
-              {/* 6. Pricing Disclaimer */}
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-mono text-slate-600 space-y-1">
-                <p className="font-semibold text-slate-900">• Clause 1: Prices and production rates are indicative benchmarks based on 2026 raw material pricing.</p>
-                <p className="text-slate-600">• Clause 2: Please submit an official inquiry or speak with our sales engineers for an exact, project-specific commercial proposal.</p>
-              </div>
+              {/* 6. Concise Pricing Benchmark Note */}
+              <p className="text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+                Indicative 2026 ex-factory benchmarks excluding 18% GST — submit an inquiry for an itemized plant quotation.
+              </p>
             </div>
           )}
 
@@ -371,25 +372,25 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
               {/* 5. Standardized Dual-Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
+                  type="button"
                   onClick={() => onOpenQuote('VT-BLOW-JAR20')}
                   className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer shadow-sm"
                 >
-                  Request 20L Jar Plant Quotation & Layout
+                  Request Plant Proposal
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleWhatsApp('20L Jar Bottling Plant Inquiry')}
                   className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-white" />
-                  <span>Discuss 20L Project with Engineer on WhatsApp</span>
+                  <span>WhatsApp Sales Desk</span>
                 </button>
               </div>
 
-              {/* 6. Pricing Disclaimer */}
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-mono text-slate-600 space-y-1">
-                <p className="font-semibold text-slate-900">• Clause 1: Prices and production rates are indicative benchmarks based on 2026 raw material pricing.</p>
-                <p className="text-slate-600">• Clause 2: Please submit an official inquiry or speak with our sales engineers for an exact, project-specific commercial proposal.</p>
-              </div>
+              <p className="text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+                Indicative 2026 ex-factory benchmarks excluding 18% GST — submit an inquiry for an itemized plant quotation.
+              </p>
             </div>
           )}
 
@@ -483,9 +484,9 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                   </p>
                 </div>
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                  <span className="font-bold text-slate-900 uppercase font-mono block mb-1">Net Monthly Profit</span>
+                  <span className="font-bold text-slate-900 uppercase font-mono block mb-1">Gross Spread (Pre-Overhead)</span>
                   <p className="text-slate-600 leading-relaxed">
-                    At 30,000 bottles/day x 26 days = 7,80,000 bottles/month. Net manufacturer profit: ₹15.2L to ₹23.0L / month.
+                    At 25,000–30,000 bottles/day (26 days/mo), gross ex-factory contribution is ~₹16.9L–₹20.3L/month before rent, staff, freight &amp; taxes (~₹6L–₹9L/mo net post-overhead at ramp).
                   </p>
                 </div>
               </div>
@@ -493,25 +494,25 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
               {/* 5. Standardized Dual-Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
+                  type="button"
                   onClick={() => onOpenQuote('VT-TURNKEY-60BPM')}
                   className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer shadow-sm"
                 >
-                  Get Complete Turnkey Plant Quotation
+                  Request Plant Proposal
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleWhatsApp('Packaged Drinking Water Plant Quotation')}
                   className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-white" />
-                  <span>Discuss Project with Sales Engineer on WhatsApp</span>
+                  <span>WhatsApp Sales Desk</span>
                 </button>
               </div>
 
-              {/* 6. Pricing Disclaimer */}
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-mono text-slate-600 space-y-1">
-                <p className="font-semibold text-slate-900">• Clause 1: Production unit costs and machinery rates are indicative benchmarks based on 2026 raw material pricing.</p>
-                <p className="text-slate-600">• Clause 2: Please submit an official inquiry or speak with our sales engineers for an exact, project-specific commercial proposal.</p>
-              </div>
+              <p className="text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+                Indicative 2026 unit-cost benchmarks excluding GST, freight &amp; distribution overhead — verify margins in the ROI Simulator.
+              </p>
             </div>
           )}
 
@@ -637,25 +638,25 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
               {/* 5. Standardized Dual-Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
+                  type="button"
                   onClick={() => onOpenQuote('PREFORM-CONSULTATION')}
                   className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer shadow-sm"
                 >
-                  Consult on Preform Molds & Grammage
+                  Request Quote
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleWhatsApp('Preform Mold Sizing and Sourcing')}
                   className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-3 px-5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-white" />
-                  <span>Discuss Preforms with Engineer on WhatsApp</span>
+                  <span>WhatsApp Sales Desk</span>
                 </button>
               </div>
 
-              {/* 6. Pricing Disclaimer */}
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-mono text-slate-600 space-y-1">
-                <p className="font-semibold text-slate-900">• Clause 1: Prices and production rates are indicative benchmarks based on 2026 raw material pricing.</p>
-                <p className="text-slate-600">• Clause 2: Please submit an official inquiry or speak with our sales engineers for an exact, project-specific commercial proposal.</p>
-              </div>
+              <p className="text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+                Indicative 2026 ex-factory benchmarks excluding 18% GST — submit an inquiry for exact mould &amp; neck drawings.
+              </p>
             </div>
           )}
         </div>

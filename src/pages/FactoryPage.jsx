@@ -37,17 +37,17 @@ export default function FactoryPage({ onOpenQuote }) {
   const TRIAL_SNAPSHOTS = [
     {
       title: "VT-BLOW-A4 Automated Servo Line",
-      sub: "4-Cavity Toggle Clamp • 4,800 BPH Bench Tested",
+      sub: "OEM Configuration Preview • 4-Cavity 4,800 BPH",
       img: "/images/products/vt_blow_a4_oem_v2.jpg"
     },
     {
-      title: "VT-BLOW-S2-AD Pre-Dispatch Rig",
-      sub: "950mm Quartz Oven • 6T Mercury Clamp",
+      title: "VT-BLOW-S2-AD Auto-Drop Line",
+      sub: "OEM Configuration Preview • 950mm Quartz Oven",
       img: "/images/products/vt_blow_s2_ad_oem_v2.jpg"
     },
     {
       title: "RFC Turnkey Water Bottling Assembly",
-      sub: "SS316 Contact Rinsing-Filling-Capping",
+      sub: "OEM Configuration Preview • SS316 Monoblock",
       img: "/images/products/vt_turnkey_60bpm_oem_v2.jpg"
     }
   ];
@@ -77,7 +77,10 @@ export default function FactoryPage({ onOpenQuote }) {
           </p>
         </div>
 
-        {/* Built & Tested Hardware Visual Strip (Zero fabricated stock/client claims) */}
+        {/* Honest OEM Configuration Preview Grid (Real floor video available live on request) */}
+        <p className="text-[11px] text-slate-600 text-center mb-4 font-medium">
+          Illustrative OEM configuration previews shown below — live Vasai shop-floor machine trial videos are shared on WhatsApp before order confirmation.
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {TRIAL_SNAPSHOTS.map((card, i) => (
             <div key={i} className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">

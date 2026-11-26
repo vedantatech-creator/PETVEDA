@@ -87,11 +87,11 @@ export default function PlantLayoutPage({ onOpenQuote }) {
               <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center">
                 <Calculator className="w-5 h-5 text-blue-700" />
               </div>
-              <span className="text-[10px] font-mono font-bold text-blue-800 uppercase tracking-wider block">
+              <span className="text-[11px] font-mono font-bold text-blue-800 uppercase tracking-wider block">
                 DYNAMIC SIZING
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-slate-950">
-                Bottling Line Sizer & Utility Estimator
+                Plant Calculator &amp; Utility Estimator
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Calculate your exact blower model, compressor CFM, and connected power (kW) based on your target daily bottles.
@@ -103,7 +103,7 @@ export default function PlantLayoutPage({ onOpenQuote }) {
                 to="/calculator"
                 className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-800"
               >
-                <span>Open Line Sizer</span>
+                <span>Open Plant Calculator</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 

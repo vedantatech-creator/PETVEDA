@@ -84,7 +84,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
       code: 'VT-BLOW-S2',
       name: 'Vedanta V-Blow S2 (2-Cavity Semi-Automatic)',
       speed: '1,000 - 1,200 BPH',
-      price: '₹3.5L - ₹4.5L',
+      price: '₹3.50L - ₹4.50L',
       power: '12 kW',
       air: '20 Bar, 35 CFM'
     };
@@ -393,7 +393,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
             {/* Primary Machinery Modules (Clean & Streamlined) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono font-semibold flex items-center gap-1.5">
+                <div className="text-[11px] text-slate-600 uppercase font-mono font-semibold flex items-center gap-1.5">
                   <Settings className="w-3.5 h-3.5 text-blue-700" />
                   PET Blow Moulder
                 </div>
@@ -406,7 +406,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono font-semibold flex items-center gap-1.5">
+                <div className="text-[11px] text-slate-600 uppercase font-mono font-semibold flex items-center gap-1.5">
                   <Droplets className="w-3.5 h-3.5 text-blue-700" />
                   RFC Filling Monoblock
                 </div>
@@ -419,7 +419,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono font-semibold flex items-center gap-1.5">
+                <div className="text-[11px] text-slate-600 uppercase font-mono font-semibold flex items-center gap-1.5">
                   <Droplets className="w-3.5 h-3.5 text-blue-700" />
                   Water Purification (RO)
                 </div>
@@ -429,7 +429,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono font-semibold flex items-center gap-1.5">
+                <div className="text-[11px] text-slate-600 uppercase font-mono font-semibold flex items-center gap-1.5">
                   <Wind className="w-3.5 h-3.5 text-blue-700" />
                   Compressor & Chiller
                 </div>
@@ -445,7 +445,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
             {/* Utility Requirements Grid */}
             <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs">
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono flex items-center justify-center gap-1 font-semibold">
+                <div className="text-[11px] text-slate-600 uppercase font-mono flex items-center justify-center gap-1 font-semibold">
                   <Zap className="w-3 h-3 text-blue-700" /> Power Load
                 </div>
                 <div className="text-sm sm:text-base font-black text-slate-900 font-mono mt-1">
@@ -454,7 +454,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               </div>
 
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono flex items-center justify-center gap-1 font-semibold">
+                <div className="text-[11px] text-slate-600 uppercase font-mono flex items-center justify-center gap-1 font-semibold">
                   <Maximize2 className="w-3 h-3 text-blue-700" /> Factory Area
                 </div>
                 <div className="text-sm sm:text-base font-black text-slate-900 font-mono mt-1">
@@ -463,7 +463,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               </div>
 
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div className="text-[10px] text-slate-500 uppercase font-mono flex items-center justify-center gap-1 font-semibold">
+                <div className="text-[11px] text-slate-600 uppercase font-mono flex items-center justify-center gap-1 font-semibold">
                   <TrendingUp className="w-3 h-3 text-emerald-700" /> Total CapEx
                 </div>
                 <div className="text-sm sm:text-base font-black text-blue-800 font-mono mt-1">
@@ -480,13 +480,13 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                   Turnkey Scope: RO Water + Blow Moulder + Monoblock + BOPP Labeler + Packaging + BIS Lab.
                 </div>
                 <div className="font-mono text-[11px] text-emerald-700 font-bold">
-                  Indicative Operating Gross Margin: ~₹{estimatedMonthlyGrossMarginLakhs} Lakhs/month (@ {MONTHLY_WORKING_DAYS} days × ₹{profitPerUnit.toFixed(2)}/unit ex-factory benchmark)
+                  Estimated Monthly Gross Spread (Pre-Overhead): ~₹{estimatedMonthlyGrossMarginLakhs} Lakhs/month (@ {MONTHLY_WORKING_DAYS} days × ₹{profitPerUnit.toFixed(2)}/unit before rent, staff, freight &amp; taxes)
                 </div>
                 <Link
                   to="/roi"
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-800 hover:underline pt-0.5"
                 >
-                  <span>Inspect input cost breakdown & adjust wholesale rate in ROI Calculator</span>
+                  <span>Inspect input cost breakdown &amp; net post-overhead payback in ROI Calculator</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
@@ -500,7 +500,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                 className="flex-1 flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 px-4 rounded-full shadow-sm transition-all cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
-                <span>Request Quotation & CAD Layout</span>
+                <span>Request Plant Proposal</span>
               </button>
 
               <a
