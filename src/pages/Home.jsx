@@ -64,7 +64,7 @@ export default function Home({ onOpenQuote }) {
         description="Leading Indian OEM manufacturer of Fully Automatic Servo PET Blow Moulding Machines (1,800 to 8,000 BPH), Turnkey Packaged Drinking Water Plants (40-120 BPM), and 20L Jar Lines in Vasai, Maharashtra."
         keywords="PET blow moulding machine manufacturer India, fully automatic pet bottle blowing machine price, 4 cavity pet blowing machine, mineral water bottling plant turnkey setup cost, 20 litre jar blowing machine, packaged drinking water machinery, CSD soda plant, Vedanta Technologies Vasai"
         canonicalUrl="https://vedantatechnologies.in/"
-        ogImage="https://vedantatechnologies.in/images/products/automatic_pet_blowing_machine.jpeg"
+        ogImage="https://vedantatechnologies.in/images/products/vt_blow_a4_oem.jpg"
         ogType="website"
         schemaData={homeFaqSchema}
         breadcrumbs={breadcrumbs}
@@ -196,7 +196,7 @@ export default function Home({ onOpenQuote }) {
 
               <div className="w-full md:w-1/2 flex items-center justify-center p-2 sm:p-4">
                 <img
-                  src="/images/products/automatic_pet_blowing_machine.jpeg"
+                  src="/images/products/vt_blow_a4_oem.jpg"
                   alt="Vedanta Technologies VT-BLOW-A4 4-Cavity Fully Automatic PET Blow Moulding Machine Vasai Maharashtra"
                   width="480"
                   height="360"

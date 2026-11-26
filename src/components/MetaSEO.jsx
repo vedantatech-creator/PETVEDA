@@ -10,7 +10,7 @@ export default function MetaSEO({
   description,
   keywords,
   canonicalUrl,
-  ogImage = 'https://vedantatechnologies.in/images/products/automatic_pet_blowing_machine.jpeg',
+  ogImage = 'https://vedantatechnologies.in/images/products/vt_blow_a4_oem.jpg',
   ogType = 'website',
   schemaData,
   breadcrumbs

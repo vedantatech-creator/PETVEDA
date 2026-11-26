@@ -125,7 +125,7 @@ export default function Hero({ onOpenQuote, onExploreMachines, onOpenCalculator 
               {/* Machine Image Frame */}
               <div className="relative rounded-lg overflow-hidden bg-slate-50 border border-slate-200 h-56 sm:h-64 mb-4 p-4 flex items-center justify-center">
                 <img
-                  src="/images/products/automatic_pet_blowing_machine.jpeg"
+                  src="/images/products/vt_blow_a4_oem.jpg"
                   alt="Vedanta V-Blow A4 Fully Automatic PET Blowing Machine"
                   width="500"
                   height="375"
