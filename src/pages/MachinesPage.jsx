@@ -412,7 +412,7 @@ export default function MachinesPage({ onOpenQuote }) {
               className="group bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between hover:border-blue-700 hover:shadow-md hover:-translate-y-1 transition-all duration-200 shadow-2xs h-full"
             >
               <div>
-                <div className="h-52 bg-slate-50 rounded-xl p-4 mb-4 flex items-center justify-center relative overflow-hidden border border-slate-100">
+                <div className="h-52 bg-white rounded-xl p-3 mb-4 flex items-center justify-center relative overflow-hidden border border-slate-200/80">
                   <img
                     src={prod.image}
                     alt={`Vedanta Technologies ${prod.name} ${prod.model_code} manufactured in Vasai Maharashtra`}

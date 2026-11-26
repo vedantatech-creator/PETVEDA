@@ -110,7 +110,7 @@ export const VEDANTA_CATALOG = [
       "Machine Dimensions (L x W x H)": "1900 x 1500 x 1850 mm",
       "Machine Weight": "Approx. 2,600 kg"
     },
-    image: "/images/products/2_cavity_fully_automatic_pet_blowing_machine.jpeg",
+    image: "/images/products/vt_blow_a2_studio.jpg",
     slug: "vedanta-v-blow-a2-fully-automatic-pet-blow-moulding-machine-2-cavity"
   },
   {
@@ -218,7 +218,7 @@ export const VEDANTA_CATALOG = [
       "Machine Dimensions": "Blow Unit: 1400x650x1650 mm | Oven: 1600x600x1350 mm",
       "Total Weight": "Approx. 1,400 kg"
     },
-    image: "/images/products/2_cavity_semi_blowing_machine.jpeg",
+    image: "/images/products/vt_blow_s2_studio.jpg",
     slug: "vedanta-v-blow-s2-semi-automatic-pet-bottle-blowing-machine-2-cavity"
   },
   {
@@ -325,7 +325,7 @@ export const VEDANTA_CATALOG = [
       "Total Connected Load": "18 kW",
       "Machine Weight": "Approx. 2,100 kg"
     },
-    image: "/images/products/3_cavity_fully_automatic_machine.jpg",
+    image: "/images/products/vt_blow_s4_ad_studio.jpg",
     slug: "vedanta-v-blow-s4-auto-drop-semi-automatic-pet-blowing-machine-4-cavity"
   },
   {
@@ -466,7 +466,7 @@ export const VEDANTA_CATALOG = [
       "Chiller Unit": "7.5 TR Industrial Water Chiller",
       "Floor Space": "Minimum 2,500 sq. ft."
     },
-    image: "/images/products/60_bpm_water_plant.jpeg",
+    image: "/images/products/vt_turnkey_60bpm_studio.jpg",
     slug: "vedanta-complete-turnkey-packaged-drinking-water-plant-60-bpm-3600-bph"
   },
   {
@@ -512,7 +512,7 @@ export const VEDANTA_CATALOG = [
       "Chiller Unit": "10 TR Industrial Air-Cooled Chiller",
       "Floor Space": "Minimum 4,500 sq. ft."
     },
-    image: "/images/products/120_bpm_water_bottling_plant.jpeg",
+    image: "/images/products/vt_turnkey_120bpm_studio.jpg",
     slug: "vedanta-high-speed-rotary-turnkey-mineral-water-plant-120-bpm-7200-bph"
   },
   {
@@ -764,7 +764,7 @@ export const VEDANTA_CATALOG = [
       "Laboratory Blueprints": "Hygienic dual-room partition drawings with positive air pressure airlocks",
       "Documentation Support": "Standard Operating Procedure (SOP) manuals and BIS inspection logbook templates"
     },
-    image: "/images/products/40_bpm_water_rinsing_filing_caping_machine.jpg",
+    image: "/images/products/vt_lab_bis_studio.jpg",
     slug: "vedanta-complete-bis-is-14543-turnkey-testing-laboratory-setup"
   }
 ];
