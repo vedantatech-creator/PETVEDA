@@ -17,7 +17,7 @@ export default function Footer({ onOpenQuote }) {
   };
 
   return (
-    <footer className="bg-slate-50/80 text-slate-600 border-t border-slate-200 text-xs">
+    <footer className="bg-slate-50/80 text-slate-600 border-t border-slate-200 text-xs pb-20 lg:pb-0">
       {/* Upper Footer Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
@@ -92,7 +92,7 @@ export default function Footer({ onOpenQuote }) {
               </li>
               <li>
                 <Link to="/machines" className="text-blue-700 hover:text-blue-800 font-semibold flex items-center gap-1 pt-1">
-                  <span>View All 15 Machines</span>
+                  <span>View All 16 Machines</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </li>
@@ -168,7 +168,7 @@ export default function Footer({ onOpenQuote }) {
 
       {/* Bottom Legal & Copyright Bar */}
       <div className="border-t border-slate-200 bg-slate-100/70 py-4 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-500">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-500 lg:pr-44">
           <div>
             © {CURRENT_YEAR} Vedanta Technologies. All rights reserved. Vasai, Maharashtra, India.
           </div>

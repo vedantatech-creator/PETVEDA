@@ -6,7 +6,7 @@ Official production web platform for **Vedanta Technologies**, an Indian OEM man
 
 ## 🚀 Key Features & Capabilities
 
-- **Machinery Catalog (15 Models):** Fully automatic servo stretch blowers (2K to 8K BPH), semi-automatic blowers, 20L 5-gallon jar blowers, BOPP labelers, and downstream packaging machinery with real Indian OEM technical specifications and indicative pricing.
+- **Machinery Catalog (16 Models):** Fully automatic servo stretch blowers (2K to 8K BPH), semi-automatic blowers, 20L 5-gallon jar blowers, BOPP labelers, and downstream packaging machinery with real Indian OEM technical specifications and indicative pricing.
 - **Dynamic Line Sizer & Utility Estimator (`/calculator`):** Interactive utility calculator determining recommended blower models, RFC monoblock filling speeds, industrial RO plants, reciprocating compressor CFM, connected electrical loads (kW), and floor footprints.
 - **Bottle Profit & Unit Economics Tool (`/roi`):** Detailed 500ml cost breakdown (₹2.02 ex-factory cost, ₹4.80 wholesale, ₹2.78 margin), interactive volume slider, and 6–9 month plant payback projection.
 - **Turnkey Bottling Plant Packages (`/turnkey`):** Standard 40, 60, and 120 BPM packaged drinking water lines and CSD carbonated soda plants with full BIS IS:14543 cleanroom and microbiology laboratory compliance.

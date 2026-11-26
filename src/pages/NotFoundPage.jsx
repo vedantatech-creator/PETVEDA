@@ -43,7 +43,7 @@ export default function NotFoundPage() {
           className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm py-2.5 px-5 rounded-full border border-slate-300 transition-colors shadow-2xs"
         >
           <Layers className="w-4 h-4 text-blue-700" />
-          <span>Browse Machinery Catalog (15 Models)</span>
+          <span>Browse Machinery Catalog (16 Models)</span>
         </Link>
 
         <a

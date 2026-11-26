@@ -81,7 +81,7 @@ export default function Home({ onOpenQuote }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto space-y-3 sm:space-y-4">
             <motion.h1 
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
               className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight"
@@ -104,7 +104,7 @@ export default function Home({ onOpenQuote }) {
             </motion.h1>
 
             <motion.p 
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
               className="text-xs sm:text-sm lg:text-base text-slate-600 max-w-xl mx-auto font-normal leading-relaxed px-2"
@@ -114,7 +114,7 @@ export default function Home({ onOpenQuote }) {
 
             {/* Telemetry Indicator Chips */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
               className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-0.5"
@@ -138,7 +138,7 @@ export default function Home({ onOpenQuote }) {
             </motion.div>
 
             <motion.div 
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1.5 sm:pt-2"
@@ -163,7 +163,7 @@ export default function Home({ onOpenQuote }) {
 
           {/* Hero Flagship Hero Visual */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className="mt-10 sm:mt-14 max-w-5xl mx-auto industrial-card p-3 sm:p-8 bg-slate-50/80 border border-slate-200"
@@ -295,7 +295,7 @@ export default function Home({ onOpenQuote }) {
               to="/machines"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 active:scale-95 transition-all"
             >
-              <span>View All 15 Models with Pricing</span>
+              <span>View All 16 Models with Pricing</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </ScrollReveal>

@@ -14,6 +14,7 @@ import FaqSection from '../components/FaqSection';
 import { VEDANTA_CATALOG } from '../data/catalog';
 import PricingDisclaimer from '../components/PricingDisclaimer';
 import SpecTooltip from '../components/SpecTooltip';
+import AutoDropCycleVisualizer from '../components/AutoDropCycleVisualizer';
 
 const SPEC_DEFINITIONS = {
   'Theoretical Output': 'Maximum blown containers per hour under optimal cycle timing and standard 500ml preform weight.',
@@ -21,7 +22,10 @@ const SPEC_DEFINITIONS = {
   'Low Pressure Air': 'Standard 8-10 Bar utility air used for pneumatic cylinder movements, toggle clamping, and auto-ejection.',
   'Total Connected Load': 'Total peak electrical power (kW) required to run the infrared heating ovens, servo motors, and electronics.',
   'Clamping Force': 'Hydraulic or mechanical toggle tonnage required to keep mold platens sealed tight against blowing pressure with zero parting-line flash.',
-  'Heating Zones': 'Independent infrared quartz heating channels that can be fine-tuned along the preform neck, body, and base.'
+  'Heating Zones': 'Independent infrared quartz heating channels that can be fine-tuned along the preform neck, body, and base.',
+  'Clamping Cylinder': 'Primary pneumatic/hydraulic cylinder generating tonnage to hold the mould closed without parting-line flash.',
+  'Tie-Rods': 'Four high-tensile steel shafts guiding platen alignment so bottles blow evenly without neck tilt.',
+  'PLC Controller': 'Industrial programmable controller managing preform heating timing, stretching stroke, and blowing pressure steps.'
 };
 
 export default function ProductDetailPage({ onOpenQuote }) {
@@ -138,7 +142,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
     <div className="bg-white min-h-screen py-6 sm:py-8 lg:py-14">
       <MetaSEO 
         title={`${product.model_code} | ${product.name}`}
-        description={`${product.name} manufactured by Vedanta Technologies in Vasai, Maharashtra. Speed: ${product.production_capacity_bph || product.line_speed}. Indicative Price: ${product.price_range}. Total Connected Load: ${product.total_connected_load_kw || 'N/A'}.`}
+        description={`${product.name} manufactured by Vedanta Technologies in Vasai, Maharashtra. Speed: ${product.production_capacity_bph || product.line_speed}. Indicative Price: ${product.price_range}. Total Connected Load: ${product.total_connected_load_kw || product.power_required_kw || 'N/A'}.`}
         keywords={`${product.name}, ${product.model_code}, ${product.sub_category}, PET blow moulding machine India, PET bottle machine price, Vedanta Technologies`}
         canonicalUrl={`https://vedantatechnologies.in/machine/${product.slug}`}
         ogImage={`https://vedantatechnologies.in${product.image}`}
@@ -183,7 +187,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
               </span>
             </div>
             <span className="text-xs text-slate-500 font-mono">
-              ({product.gst_rate || '18% GST Applicable'})
+              + {product.gst_rate || '18% GST Applicable'}
             </span>
             {product.lead_time_days && (
               <span className="text-xs bg-white text-slate-700 px-2.5 py-0.5 rounded-full border border-slate-200 font-mono font-medium">
@@ -248,31 +252,47 @@ export default function ProductDetailPage({ onOpenQuote }) {
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 text-xs">
-              {product.production_capacity_bph && (
+              {(product.production_capacity_bph || product.line_speed) && (
                 <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Speed / Throughput</span>
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">{product.production_capacity_bph}</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">
+                    {product.production_capacity_bph || product.line_speed}
+                  </span>
                 </div>
               )}
 
-              {product.container_volume_range && (
+              {(product.container_volume_range || product.water_flow_rate_lph || product.automation_grade) && (
                 <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Container Range</span>
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">{product.container_volume_range}</span>
+                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">
+                    {product.container_volume_range
+                      ? 'Container Range'
+                      : product.water_flow_rate_lph
+                        ? 'Filtration Capacity'
+                        : 'Automation Grade'}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">
+                    {product.container_volume_range || product.water_flow_rate_lph || product.automation_grade}
+                  </span>
                 </div>
               )}
 
-              {product.blowing_pressure_bar && (
+              {(product.blowing_pressure_bar || product.footprint_required) && (
                 <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Blowing Pressure</span>
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">{product.blowing_pressure_bar}</span>
+                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">
+                    {product.blowing_pressure_bar ? 'Blowing Pressure' : 'Plant Footprint'}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">
+                    {product.blowing_pressure_bar || product.footprint_required}
+                  </span>
                 </div>
               )}
 
-              {product.total_connected_load_kw && (
+              {(product.total_connected_load_kw || product.power_required_kw) && (
                 <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Connected Power</span>
-                  <span className="text-xs sm:text-sm font-bold text-blue-800 font-mono mt-0.5 block">{product.total_connected_load_kw}</span>
+                  <span className="text-xs sm:text-sm font-bold text-blue-800 font-mono mt-0.5 block">
+                    {product.total_connected_load_kw || product.power_required_kw}
+                  </span>
                 </div>
               )}
             </div>
@@ -285,6 +305,11 @@ export default function ProductDetailPage({ onOpenQuote }) {
             )}
           </div>
         </div>
+
+        {/* Interactive Animated Working Cycle & Video Demo (when available) */}
+        {(product.hasAnimatedDemo || product.video) && (
+          <AutoDropCycleVisualizer videoSrc={product.video} />
+        )}
 
         {/* Tabbed Engineering Data Section (Mobile Horizontal Scroll Tabs) */}
         <div className="mb-16 sm:mb-20">

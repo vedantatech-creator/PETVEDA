@@ -1,15 +1,34 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { HelpCircle } from 'lucide-react';
 
 export default function SpecTooltip({ term, definition, children }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [coords, setCoords] = useState({ top: 0, left: 0, placeBelow: false });
   const containerRef = useRef(null);
+  const tooltipRef = useRef(null);
+
+  const updatePosition = useCallback(() => {
+    if (!containerRef.current || typeof window === 'undefined') return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const tooltipWidth = 256;
+    const margin = 12;
+    const placeBelow = rect.top < 150;
+    const rawLeft = rect.left + rect.width / 2 - tooltipWidth / 2;
+    const left = Math.max(margin, Math.min(rawLeft, window.innerWidth - tooltipWidth - margin));
+    const top = placeBelow ? rect.bottom + 8 : rect.top - 8;
+    setCoords({ top, left, placeBelow });
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
 
+    updatePosition();
+
     const handleClickOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
+      const inContainer = containerRef.current && containerRef.current.contains(e.target);
+      const inTooltip = tooltipRef.current && tooltipRef.current.contains(e.target);
+      if (!inContainer && !inTooltip) {
         setIsOpen(false);
       }
     };
@@ -22,12 +41,37 @@ export default function SpecTooltip({ term, definition, children }) {
 
     document.addEventListener('pointerdown', handleClickOutside);
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', updatePosition, true);
+    window.addEventListener('resize', updatePosition);
 
     return () => {
       document.removeEventListener('pointerdown', handleClickOutside);
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', updatePosition, true);
+      window.removeEventListener('resize', updatePosition);
     };
-  }, [isOpen]);
+  }, [isOpen, updatePosition]);
+
+  const tooltipNode = isOpen ? (
+    <span
+      ref={tooltipRef}
+      role="tooltip"
+      style={{
+        position: 'fixed',
+        top: `${coords.top}px`,
+        left: `${coords.left}px`,
+        transform: coords.placeBelow ? 'none' : 'translateY(-100%)',
+      }}
+      className="w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl z-50 pointer-events-auto leading-relaxed border border-slate-800 text-left font-sans"
+    >
+      <span className="block font-bold text-blue-400 mb-1 font-mono text-[11px] uppercase tracking-wide">
+        {term}
+      </span>
+      <span className="block text-slate-200">
+        {definition}
+      </span>
+    </span>
+  ) : null;
 
   return (
     <span ref={containerRef} className="relative inline-flex items-center gap-1 group">
@@ -45,21 +89,7 @@ export default function SpecTooltip({ term, definition, children }) {
         <HelpCircle className="w-3.5 h-3.5" />
       </button>
 
-      {isOpen && (
-        <span 
-          role="tooltip"
-          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl z-50 animate-fade-in pointer-events-auto leading-relaxed border border-slate-800 text-left font-sans"
-        >
-          <span className="block font-bold text-blue-400 mb-1 font-mono text-[11px] uppercase tracking-wide">
-            {term}
-          </span>
-          <span className="block text-slate-200">
-            {definition}
-          </span>
-          {/* Caret */}
-          <span className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-slate-900" />
-        </span>
-      )}
+      {tooltipNode && typeof document !== 'undefined' ? createPortal(tooltipNode, document.body) : null}
     </span>
   );
 }

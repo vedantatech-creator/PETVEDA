@@ -20,7 +20,7 @@ export default function MachinesPage({ onOpenQuote }) {
   const [sortBy, setSortBy] = useState('default');
 
   const categories = [
-    { id: 'all', label: 'All Equipment (15)' },
+    { id: 'all', label: `All Equipment (${VEDANTA_CATALOG.length})` },
     { id: 'Fully Automatic', label: 'Fully Automatic Blowers' },
     { id: 'Semi-Automatic', label: 'Semi-Automatic Blowers' },
     { id: 'Large Container', label: '20L & 5L Jar Blowers' },
@@ -37,8 +37,8 @@ export default function MachinesPage({ onOpenQuote }) {
     }
   };
 
-  // Best Sellers (Top Priority Flagships)
-  const bestSellers = VEDANTA_CATALOG.filter(p => p.is_best_seller);
+  // Best Sellers (Top Priority Flagships — capped at 4 to keep 4-col grid balanced)
+  const bestSellers = VEDANTA_CATALOG.filter(p => p.is_best_seller).slice(0, 4);
 
   // Normalization helper for universal typo-tolerant search
   const normalizeQuery = (str) => {
@@ -147,7 +147,7 @@ export default function MachinesPage({ onOpenQuote }) {
     <div className="bg-white min-h-screen py-8 lg:py-14">
       <MetaSEO 
         title="PET Blow Moulding Machines Catalog & Live Prices | Vedanta Technologies"
-        description="Browse 15 models of Fully Automatic (2 to 6 cavity) and Semi-Automatic PET Blow Moulding Machines, Turnkey Bottling Plants, and 20L Jar Blowers. Sourced with live indicative OEM prices in Vasai, Maharashtra."
+        description="Browse 16 models of Fully Automatic (2 to 6 cavity) and Semi-Automatic PET Blow Moulding Machines, Turnkey Bottling Plants, and 20L Jar Blowers. Sourced with live indicative OEM prices in Vasai, Maharashtra."
         keywords="PET blow moulding machines catalog, 4 cavity pet machine price, 2 cavity fully automatic blowing machine, 20 litre jar blowing machine, Vedanta Technologies Vasai"
         canonicalUrl="https://vedantatechnologies.in/machines"
         schemaData={catalogSchema}
@@ -157,10 +157,10 @@ export default function MachinesPage({ onOpenQuote }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Page Header (High-Signal Industrial Design) */}
         <div className="max-w-3xl mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
             <span>Vasai OEM Manufacturing</span>
             <span className="text-slate-300">|</span>
-            <span className="font-mono text-blue-700 font-bold">15 Industrial Models</span>
+            <span className="text-blue-700 font-semibold">{VEDANTA_CATALOG.length} Industrial Models</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight">
             Industrial PET Blow Moulding Machines & Downstream Automation

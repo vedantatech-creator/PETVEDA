@@ -43,7 +43,7 @@ export default function App() {
         <Navbar onOpenQuote={() => handleOpenQuote()} />
 
         {/* Multi-Page Routes with Scoped ErrorBoundary */}
-        <main className="flex-1 bg-white pb-20 lg:pb-0">
+        <main className="flex-1 bg-white">
           <ErrorBoundary>
             <Routes>
               <Route path="/" element={<Home onOpenQuote={handleOpenQuote} />} />

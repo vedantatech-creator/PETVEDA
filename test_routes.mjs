@@ -14,6 +14,7 @@ const routesToTest = [
   '/machine/vedanta-v-blow-a4-fully-automatic-pet-blow-moulding-machine-4-cavity',
   '/machine/VT-BLOW-A4',
   '/machine/vedanta-v-blow-a2-fully-automatic-pet-blow-moulding-machine-2-cavity',
+  '/machine/VT-BLOW-S2-AD',
   '/machine/vedanta-v-turnkey-60bpm-complete-mineral-water-bottling-plant-60-bpm',
   '/turnkey',
   '/plant-layout',

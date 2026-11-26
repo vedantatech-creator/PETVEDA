@@ -16,9 +16,13 @@ export default function MetaSEO({
   breadcrumbs
 }) {
   useEffect(() => {
+    const fullTitle = title
+      ? (title.includes('Vedanta Technologies') ? title : `${title} | Vedanta Technologies`)
+      : '';
+
     // 1. Title
-    if (title) {
-      document.title = `${title} | Vedanta Technologies`;
+    if (fullTitle) {
+      document.title = fullTitle;
     }
 
     // Helper to get or create a meta tag
@@ -53,8 +57,8 @@ export default function MetaSEO({
     }
 
     // 4. OpenGraph Tags
-    if (title) {
-      setMetaTag('property', 'og:title', `${title} | Vedanta Technologies`);
+    if (fullTitle) {
+      setMetaTag('property', 'og:title', fullTitle);
     }
     if (description) {
       setMetaTag('property', 'og:description', description);
@@ -69,8 +73,8 @@ export default function MetaSEO({
 
     // 5. Twitter Card Tags
     setMetaTag('name', 'twitter:card', 'summary_large_image');
-    if (title) {
-      setMetaTag('name', 'twitter:title', `${title} | Vedanta Technologies`);
+    if (fullTitle) {
+      setMetaTag('name', 'twitter:title', fullTitle);
     }
     if (description) {
       setMetaTag('name', 'twitter:description', description);

@@ -178,7 +178,7 @@ export default function Navbar({ onOpenQuote }) {
                 <span>Machinery Catalog</span>
               </div>
               <span className="font-mono text-[10px] text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
-                15 Models
+                16 Models
               </span>
             </Link>
 
