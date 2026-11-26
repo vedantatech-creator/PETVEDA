@@ -146,9 +146,9 @@ export default function LoadingScreen({ onComplete }) {
               transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-1.5"
             >
-              <h1 className="text-xl sm:text-2xl font-black text-slate-950 font-sans tracking-[0.22em] uppercase leading-none">
+              <div className="text-xl sm:text-2xl font-black text-slate-950 font-sans tracking-[0.22em] uppercase leading-none">
                 Vedanta Technologies
-              </h1>
+              </div>
               <p className="text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-[0.26em] text-slate-500">
                 Precision PET Machinery & Turnkey Plants
               </p>

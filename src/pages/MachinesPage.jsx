@@ -251,7 +251,7 @@ export default function MachinesPage({ onOpenQuote }) {
                     className="flex items-center justify-center gap-1 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-semibold text-xs py-2 rounded-full transition-all cursor-pointer shadow-2xs hover:shadow-xs"
                   >
                     <FileText className="w-3 h-3" />
-                    <span>Quote</span>
+                    <span>Get Quote</span>
                   </button>
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default function MachinesPage({ onOpenQuote }) {
             <input
               type="text"
               aria-label="Universal search across all machinery models"
-              placeholder="Universal search: type keywords like 'semi automatic', '4 cavity', '20L', 'turnkey', 'compressor'..."
+              placeholder="Search models, e.g. '4 cavity', '20L', 'turnkey'..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700 shadow-2xs transition-colors"
@@ -290,24 +290,30 @@ export default function MachinesPage({ onOpenQuote }) {
           </div>
 
           {/* Dedicated Category Scroller Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
-            <span className="text-[10px] font-mono font-bold uppercase text-slate-500 shrink-0">
-              Filter:
-            </span>
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => handleSelectCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-full whitespace-nowrap font-medium transition-all cursor-pointer ${
-                  activeCategory === cat.id && !searchTerm.trim()
-                    ? 'bg-blue-700 text-white font-semibold shadow-2xs'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div className="relative">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 pr-8 scrollbar-none text-xs">
+              <span className="text-[10px] font-mono font-bold uppercase text-slate-500 shrink-0">
+                Filter:
+              </span>
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleSelectCategory(cat.id)}
+                  className={`px-3.5 py-1.5 rounded-full whitespace-nowrap font-medium transition-all cursor-pointer shrink-0 ${
+                    activeCategory === cat.id && !searchTerm.trim()
+                      ? 'bg-blue-700 text-white font-semibold shadow-2xs'
+                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'
+                  }`}
+                >
+                  {cat.id === 'all' && searchTerm.trim() ? 'All Equipment' : cat.label}
+                </button>
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 bottom-1 w-8 bg-gradient-to-l from-slate-50 to-transparent lg:hidden"
+            />
           </div>
 
           {/* Search Result Feedback Indicator */}

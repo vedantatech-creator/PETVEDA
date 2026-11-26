@@ -14,7 +14,7 @@ export default function ContactPage() {
       "@type": "LocalBusiness",
       "name": "Vedanta Technologies",
       "telephone": "+918850848971",
-      "email": "contact@vedantatechnologies.in",
+      "email": "vedantatechn@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Gala no. 13 Ground Floor, Sankalp Sidhi Complex, Tirupati Venture Ind Estate, Vasai Virar",

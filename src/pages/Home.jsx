@@ -129,7 +129,7 @@ export default function Home({ onOpenQuote }) {
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-800 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-700" />
-                <span>Siemens PLC Servo</span>
+                <span>Schneider / Delta PLC</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-800 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-700" />

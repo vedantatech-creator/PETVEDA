@@ -3,8 +3,7 @@ import {
   X, 
   MessageSquare, 
   CheckCircle2,
-  Download,
-  ChevronDown
+  Download
 } from 'lucide-react';
 import { VEDANTA_CATALOG } from '../data/catalog';
 import { submitRfq } from '../lib/submitRfq';
@@ -27,6 +26,7 @@ export default function QuoteModal({ isOpen, onClose, defaultModel = '' }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [dbSynced, setDbSynced] = useState(true);
   const [prevDefaultModel, setPrevDefaultModel] = useState(defaultModel);
 
   if (defaultModel !== prevDefaultModel) {
@@ -63,7 +63,7 @@ export default function QuoteModal({ isOpen, onClose, defaultModel = '' }) {
 
   if (!isOpen) return null;
 
-  const downloadProposalSlip = (data) => {
+  const downloadProposalSlip = (data, savedToDb = true) => {
     const matchedMachine = VEDANTA_CATALOG.find(m => m.model_code === data.modelCode);
     const content = `=====================================================
 VEDANTA TECHNOLOGIES - INDUSTRIAL MACHINERY OEM
@@ -93,12 +93,11 @@ Timestamp: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
    - Special Instructions: ${data.notes || 'Full itemized quotation, power SLD, and plant CAD layout requested.'}
 
 3. INQUIRY DISPATCH STATUS:
-   [✓] Inquiry stored in the Vedanta Technologies RFQ database
+   ${savedToDb ? '[✓] Inquiry stored in the Vedanta Technologies RFQ database' : '[!] Offline/Fallback mode: Please share this slip or click WhatsApp to send directly'}
    [✓] Technical Spec Slip Saved to Client Device
 
 NEXT STEPS:
-Your inquiry has been saved. For immediate follow-up, use the WhatsApp option
-in the confirmation screen to contact the sales team.
+${savedToDb ? 'Your inquiry has been saved. For immediate follow-up, use the WhatsApp option\nin the confirmation screen to contact the sales team.' : 'Send this specification slip via WhatsApp (+91 8850848971) or email\nvedantatechn@gmail.com so our sales team receives it immediately.'}
 =====================================================`;
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -130,23 +129,34 @@ in the confirmation screen to contact the sales team.
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const digits = formData.phone.replace(/\D/g, '');
+    if (!formData.name.trim()) {
+      setSubmitError('Please enter your full name.');
+      firstInputRef.current?.focus();
+      return;
+    }
+    if (digits.length < 10) {
+      setSubmitError('Please enter a valid 10-digit phone or WhatsApp number.');
+      return;
+    }
     setSubmitting(true);
     setSubmitError('');
+    let savedToDb = false;
     try {
       await submitRfq(formData);
+      savedToDb = true;
     } catch (error) {
       console.warn('RFQ database sync deferred or offline:', error);
-      // Non-blocking: Still allow lead capture via local slip & WhatsApp
     }
-    // Optimistic completion: ensure buyer gets proposal slip & WhatsApp handoff
-    downloadProposalSlip(formData);
+    setDbSynced(savedToDb);
+    downloadProposalSlip(formData, savedToDb);
     setSubmitted(true);
     setSubmitting(false);
   };
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-slate-950/60 backdrop-blur-xs animate-fade-in touch-none" 
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-slate-950/60 backdrop-blur-xs animate-fade-in" 
       role="dialog" 
       aria-modal="true" 
       aria-labelledby="quote-modal-title"
@@ -166,7 +176,7 @@ in the confirmation screen to contact the sales team.
         </button>
 
         {!submitted ? (
-          <form onSubmit={handleSubmit} className="space-y-3.5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             <div className="space-y-1 pr-8">
               <span className="text-[10px] font-mono uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 font-bold">
                 OFFICIAL FACTORY QUOTATION
@@ -235,42 +245,38 @@ in the confirmation screen to contact the sales team.
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label htmlFor="quote-model" className="block text-slate-700 font-semibold mb-1 text-xs">Machine / Plant of Interest</label>
-                <div className="relative">
-                  <select
-                    id="quote-model"
-                    value={formData.modelCode}
-                    onChange={(e) => setFormData({ ...formData, modelCode: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 pr-8 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 font-mono appearance-none cursor-pointer shadow-2xs"
-                  >
-                    {VEDANTA_CATALOG.map((m) => (
-                      <option key={m.model_code} value={m.model_code}>
-                        {m.model_code} ({m.price_indicative})
-                      </option>
-                    ))}
-                    <option value="BIS-LAB">Complete In-House BIS IS:14543 Lab Equipment</option>
-                    <option value="CUSTOM-TURNKEY">Custom Turnkey Plant Project</option>
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
+                <select
+                  id="quote-model"
+                  name="modelCode"
+                  value={formData.modelCode}
+                  onChange={(e) => setFormData({ ...formData, modelCode: e.target.value })}
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 font-mono cursor-pointer shadow-2xs truncate"
+                >
+                  {VEDANTA_CATALOG.map((m) => (
+                    <option key={m.model_code} value={m.model_code}>
+                      {m.model_code} ({m.price_indicative})
+                    </option>
+                  ))}
+                  <option value="BIS-LAB">Complete In-House BIS IS:14543 Lab Equipment</option>
+                  <option value="CUSTOM-TURNKEY">Custom Turnkey Plant Project</option>
+                </select>
               </div>
 
               <div>
                 <label htmlFor="quote-target" className="block text-slate-700 font-semibold mb-1 text-xs">Target Daily Output</label>
-                <div className="relative">
-                  <select
-                    id="quote-target"
-                    value={formData.dailyTarget}
-                    onChange={(e) => setFormData({ ...formData, dailyTarget: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 pr-8 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 appearance-none cursor-pointer shadow-2xs"
-                  >
-                    <option value="10,000 Bottles/Day">Up to 10,000 Bottles/Day</option>
-                    <option value="25,000 Bottles/Day">20,000 - 30,000 Bottles/Day (40 BPM)</option>
-                    <option value="50,000 Bottles/Day">40,000 - 60,000 Bottles/Day (60-80 BPM)</option>
-                    <option value="100,000+ Bottles/Day">100,000+ Bottles/Day (Industrial 120+ BPM)</option>
-                    <option value="500 - 2,000 Jars/Day">20L Commercial Water Jars</option>
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
+                <select
+                  id="quote-target"
+                  name="dailyTarget"
+                  value={formData.dailyTarget}
+                  onChange={(e) => setFormData({ ...formData, dailyTarget: e.target.value })}
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 cursor-pointer shadow-2xs truncate"
+                >
+                  <option value="10,000 Bottles/Day">Up to 10,000 Bottles/Day</option>
+                  <option value="25,000 Bottles/Day">20,000 - 30,000 Bottles/Day (40 BPM)</option>
+                  <option value="50,000 Bottles/Day">40,000 - 60,000 Bottles/Day (60-80 BPM)</option>
+                  <option value="100,000+ Bottles/Day">100,000+ Bottles/Day (Industrial 120+ BPM)</option>
+                  <option value="500 - 2,000 Jars/Day">20L Commercial Water Jars</option>
+                </select>
               </div>
             </div>
 
@@ -321,16 +327,22 @@ in the confirmation screen to contact the sales team.
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
-                INQUIRY SENT & REQUEST SLIP DOWNLOADED
+              <span className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border font-bold ${
+                dbSynced ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-amber-800 bg-amber-50 border-amber-200'
+              }`}>
+                {dbSynced ? 'INQUIRY SENT & REQUEST SLIP DOWNLOADED' : 'PROPOSAL SLIP DOWNLOADED • SEND VIA WHATSAPP'}
               </span>
               <h3 className="text-xl font-bold text-slate-950">
-                Quotation Request Logged!
+                {dbSynced ? 'Quotation Request Logged!' : 'Proposal Slip Ready to Send'}
               </h3>
             </div>
 
             <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong className="text-slate-900">{formData.name}</strong>. Your inquiry was saved to the database and your request slip was downloaded. You can also open WhatsApp below to contact sales directly.
+              {dbSynced ? (
+                <>Thank you, <strong className="text-slate-900">{formData.name}</strong>. Your inquiry was saved to the database and your request slip was downloaded. You can also open WhatsApp below to contact sales directly.</>
+              ) : (
+                <>Thank you, <strong className="text-slate-900">{formData.name}</strong>. Your proposal slip is downloaded, but the server database is unavailable right now — tap WhatsApp below to send your details directly to our Vasai team.</>
+              )}
             </p>
 
             <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-left text-xs space-y-1 max-w-sm mx-auto font-mono text-slate-700">

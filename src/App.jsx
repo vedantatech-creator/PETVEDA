@@ -74,17 +74,17 @@ export default function App() {
           defaultModel={quoteDefaultModel}
         />
 
-        {/* Desktop Floating WhatsApp Button */}
-        <aside aria-label="Desktop Quick WhatsApp" className="hidden lg:flex fixed bottom-6 right-6 z-40 items-end">
+        {/* Desktop Floating WhatsApp Icon Button (stays cleanly inside outer gutter) */}
+        <aside aria-label="Desktop Quick WhatsApp" className="hidden lg:flex fixed bottom-5 right-5 z-40 items-end">
           <a
             href="https://wa.me/918850848971?text=Hello%20Vedanta%20Technologies,%20I%20am%20interested%20in%20PET%20Blow%20Moulding%20Machines%20and%20Turnkey%20Bottling%20Plants.%20Please%20share%20quotation."
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2.5 px-4 rounded-full shadow-lg transition-all hover:scale-105"
-            title="Chat on WhatsApp (+91 8850848971)"
+            className="w-12 h-12 flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-lg transition-all hover:scale-105"
+            title="WhatsApp Support (+91 8850848971)"
+            aria-label="WhatsApp Support"
           >
-            <MessageSquare className="w-4 h-4 text-white" />
-            <span className="font-sans">WhatsApp Support</span>
+            <MessageSquare className="w-5 h-5 text-white" />
           </a>
         </aside>
 

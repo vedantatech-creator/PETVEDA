@@ -18,7 +18,7 @@ import PricingDisclaimer from './PricingDisclaimer';
 export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
   // State variables for buyer requirements
   const [beverageType, setBeverageType] = useState('water'); // 'water', 'csd', 'juice', 'jar'
-  const [bottleSize, setBottleSize] = useState('500ml'); // '250ml', '500ml', '1000ml', '2000ml', '20L'
+  const [bottleSize, setBottleSize] = useState('500ml (Standard)'); // '200ml - 250ml', '500ml (Standard)', '1000ml (1 Litre)', '2000ml (2 Litre)', or jar sizes
   const [dailyBottles, setDailyBottles] = useState(25000);
   const [shiftHours, setShiftHours] = useState(10); // 8, 10, 16, 24 hrs
 
@@ -218,8 +218,8 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                     aria-checked={beverageType === item.id}
                     onClick={() => {
                       setBeverageType(item.id);
-                      if (item.id === 'jar') setBottleSize('20L');
-                      else if (bottleSize === '20L') setBottleSize('500ml');
+                      if (item.id === 'jar') setBottleSize('20 Litre Jar (5 Gallon)');
+                      else if (bottleSize === '20 Litre Jar (5 Gallon)' || bottleSize === '5 Litre Can') setBottleSize('500ml (Standard)');
                     }}
                     className={`py-2.5 px-3 rounded-lg border text-left font-semibold transition-all ${
                       beverageType === item.id
@@ -238,7 +238,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               <label id="container-size-label" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
                 Target Container Size
               </label>
-              <div role="radiogroup" aria-labelledby="container-size-label" className="flex flex-wrap gap-2 text-xs">
+              <div role="radiogroup" aria-labelledby="container-size-label" className="grid grid-cols-2 gap-2 text-xs">
                 {beverageType === 'jar' ? (
                   ['5 Litre Can', '20 Litre Jar (5 Gallon)'].map((s) => (
                     <button
@@ -247,7 +247,11 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                       role="radio"
                       aria-checked={bottleSize === s}
                       onClick={() => setBottleSize(s)}
-                      className="py-2 px-3.5 rounded-lg border bg-blue-700 text-white border-blue-700 font-semibold"
+                      className={`py-2 px-3 rounded-lg border font-semibold transition-all cursor-pointer ${
+                        bottleSize === s
+                          ? 'bg-blue-700 text-white border-blue-700 shadow-2xs'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                      }`}
                     >
                       {s}
                     </button>
@@ -260,7 +264,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                       role="radio"
                       aria-checked={bottleSize === s}
                       onClick={() => setBottleSize(s)}
-                      className={`py-2 px-3.5 rounded-lg border text-xs font-semibold transition-all ${
+                      className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                         bottleSize === s
                           ? 'bg-blue-700 text-white border-blue-700 shadow-2xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
