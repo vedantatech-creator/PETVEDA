@@ -25,7 +25,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import { MessageSquare } from 'lucide-react';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteDefaultModel, setQuoteDefaultModel] = useState('');
 
