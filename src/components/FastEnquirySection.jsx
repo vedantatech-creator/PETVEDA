@@ -23,18 +23,25 @@ export default function FastEnquirySection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const errors = {};
     if (!formData.name.trim()) {
-      setSubmitError('Please enter your full name.');
+      errors.name = 'Please enter your full name.';
+    }
+    const digits = formData.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 13) {
+      errors.phone = 'Enter a valid 10-digit mobile number (e.g. 9820012345 or +91 98200 12345).';
+    }
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setSubmitError('');
       return;
     }
-    if (formData.phone.replace(/\D/g, '').length < 10) {
-      setSubmitError('Please enter a valid 10-digit phone or WhatsApp number.');
-      return;
-    }
+    setFieldErrors({});
     setSubmitting(true);
     setSubmitError('');
     try {
@@ -61,31 +68,31 @@ export default function FastEnquirySection() {
   };
 
   return (
-    <section id="fast-rfq" className="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <section id="fast-rfq" className="py-10 lg:py-14 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="industrial-card p-8 sm:p-12 bg-slate-50/70 border border-slate-200">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Column: Direct Factory Helpline */}
-            <div className="lg:col-span-5 space-y-6">
-              <span className="text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+        <div className="industrial-card p-6 sm:p-10 bg-slate-50/70 border border-slate-200">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Direct Factory Helpline (Placed after form on phones so buyers can inquire first) */}
+            <div className="order-2 lg:order-1 lg:col-span-5 space-y-5">
+              <span className="text-xs font-semibold text-blue-800 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full inline-block">
                 OEM Technical & Sales Helpline
               </span>
 
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight">
-                Ready to Plan Your Bottling Facility?
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-tight">
+                Direct Vasai Factory Sales Desk
               </h2>
 
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Connect directly with our senior application engineers in Vasai. Receive an itemized machinery quotation, civil floorplan drawing, power/air utility audit, and bank loan project report within 24 hours.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Speak directly with our Vasai application engineers for machine specifications, electrical SLD utilities, and BIS IS:14543 plant layout assistance.
               </p>
 
-              <div className="space-y-3 pt-2 text-xs text-slate-700">
+              <div className="space-y-3 pt-1 text-xs text-slate-700">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700 shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-slate-500 text-xs block font-medium">Direct Technical Helpline:</span>
+                    <span className="text-slate-600 text-xs block font-medium">Direct Technical Helpline:</span>
                     <a href="tel:+918850848971" className="text-slate-900 font-bold font-mono text-sm hover:text-blue-700">
                       +91 8850848971
                     </a>
@@ -97,7 +104,7 @@ export default function FastEnquirySection() {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-slate-500 text-xs block font-medium">Email for Official RFP / Tenders:</span>
+                    <span className="text-slate-600 text-xs block font-medium">Official Inquiries & RFPs:</span>
                     <a href="mailto:vedantatechn@gmail.com" className="text-slate-900 font-mono text-sm hover:text-blue-700">
                       vedantatechn@gmail.com
                     </a>
@@ -109,60 +116,84 @@ export default function FastEnquirySection() {
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-slate-500 text-xs block font-medium">Factory Working Hours:</span>
+                    <span className="text-slate-600 text-xs block font-medium">Factory Working Hours:</span>
                     <span className="text-slate-900 font-medium">Monday to Saturday: 9:00 AM – 7:00 PM IST</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-2 flex items-center gap-2 text-xs text-blue-800 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-blue-700" />
-                <span>GST Registered OEM | Vasai Virar Industrial Estate</span>
+                <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" />
+                <span>GSTIN 27CJGPS6985P1ZX • Vasai Virar Industrial Estate</span>
               </div>
             </div>
 
-            {/* Right Column: Inline RFQ Form */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
+            {/* Inline RFQ Form (Leads on mobile) */}
+            <div className="order-1 lg:order-2 lg:col-span-7 bg-white p-5 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="border-b border-slate-100 pb-3">
-                    <h3 className="text-lg font-bold text-slate-950">
+                    <h2 className="text-lg font-bold text-slate-950">
                       Request Official Itemized Proposal
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Enter your project requirements to receive pricing and technical brochures.
+                    </h2>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      Enter your project requirements to receive pricing, power load specs, and floor layout options.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <label htmlFor="rfq-name" className="block text-slate-700 font-semibold mb-1">Full Name *</label>
+                      <label htmlFor="rfq-name" className="block text-slate-800 font-semibold mb-1">Full Name *</label>
                       <input
                         id="rfq-name"
                         type="text"
                         required
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? 'rfq-name-err' : undefined}
                         placeholder="e.g. Deepak Sharma"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700"
+                        onChange={(e) => {
+                          setFormData({ ...formData, name: e.target.value });
+                          if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
+                        }}
+                        className={`w-full bg-white rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none ${
+                          fieldErrors.name ? 'border-2 border-red-600 focus:border-red-700' : 'border border-slate-300 focus:border-blue-700'
+                        }`}
                       />
+                      {fieldErrors.name && (
+                        <p id="rfq-name-err" role="alert" className="text-[11px] text-red-700 font-medium mt-1">
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
 
                     <div>
-                      <label htmlFor="rfq-phone" className="block text-slate-700 font-semibold mb-1">Phone / WhatsApp *</label>
+                      <label htmlFor="rfq-phone" className="block text-slate-800 font-semibold mb-1">Phone / WhatsApp *</label>
                       <input
                         id="rfq-phone"
                         type="tel"
                         required
-                        placeholder="e.g. +91 98200XXXXX"
+                        aria-invalid={Boolean(fieldErrors.phone)}
+                        aria-describedby={fieldErrors.phone ? 'rfq-phone-err' : undefined}
+                        placeholder="+91 98200 12345"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700"
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                        }}
+                        className={`w-full bg-white rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none ${
+                          fieldErrors.phone ? 'border-2 border-red-600 focus:border-red-700' : 'border border-slate-300 focus:border-blue-700'
+                        }`}
                       />
+                      {fieldErrors.phone && (
+                        <p id="rfq-phone-err" role="alert" className="text-[11px] text-red-700 font-medium mt-1">
+                          {fieldErrors.phone}
+                        </p>
+                      )}
                     </div>
 
                     <div>
-                      <label htmlFor="rfq-city" className="block text-slate-700 font-semibold mb-1">Your City / State</label>
+                      <label htmlFor="rfq-city" className="block text-slate-800 font-semibold mb-1">Your City / State</label>
                       <input
                         id="rfq-city"
                         type="text"
@@ -174,12 +205,12 @@ export default function FastEnquirySection() {
                     </div>
 
                     <div>
-                      <label htmlFor="rfq-model" className="block text-slate-700 font-semibold mb-1">Machine / Plant Category</label>
+                      <label htmlFor="rfq-model" className="block text-slate-800 font-semibold mb-1">Machine / Plant Category</label>
                       <select
                         id="rfq-model"
                         value={formData.modelCode}
                         onChange={(e) => setFormData({ ...formData, modelCode: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 font-mono text-xs shadow-2xs cursor-pointer truncate"
+                        className="w-full bg-white border border-slate-300 rounded-xl pl-3.5 pr-8 py-2.5 text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 font-mono text-xs shadow-2xs cursor-pointer truncate"
                       >
                         {VEDANTA_CATALOG.map((m) => (
                           <option key={m.model_code} value={m.model_code}>
@@ -191,7 +222,7 @@ export default function FastEnquirySection() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 font-semibold text-xs mb-1">Target Daily Production</label>
+                    <label className="block text-slate-800 font-semibold text-xs mb-1">Target Daily Production</label>
                     <div role="radiogroup" aria-label="Target Daily Production" className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                       {['10K Bottles', '25K Bottles', '60K Bottles', '20L Jars'].map((target) => (
                         <button
@@ -200,7 +231,7 @@ export default function FastEnquirySection() {
                           role="radio"
                           aria-checked={formData.dailyTarget === target}
                           onClick={() => setFormData({ ...formData, dailyTarget: target })}
-                          className={`py-2 px-2 text-center rounded-lg border font-semibold transition-all ${
+                          className={`py-2 px-2 text-center rounded-lg border font-semibold transition-all cursor-pointer ${
                             formData.dailyTarget === target
                               ? 'bg-blue-700 text-white border-blue-700'
                               : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -213,7 +244,7 @@ export default function FastEnquirySection() {
                   </div>
 
                   <div>
-                    <label htmlFor="rfq-notes" className="block text-slate-700 font-semibold text-xs mb-1">Additional Project Details</label>
+                    <label htmlFor="rfq-notes" className="block text-slate-800 font-semibold text-xs mb-1">Additional Project Details</label>
                     <textarea
                       id="rfq-notes"
                       rows={2}
@@ -224,18 +255,18 @@ export default function FastEnquirySection() {
                     />
                   </div>
 
-                  <div className="pt-2 flex flex-col gap-2">
+                  <div className="pt-1 flex flex-col gap-2">
                     <button
                       type="submit"
                       disabled={submitting}
                       className="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <FileText className="w-4 h-4" />
-                      <span>{submitting ? 'Sending your inquiry…' : 'Send RFQ'}</span>
+                      <span>{submitting ? 'Submitting Inquiry…' : 'Request Quotation'}</span>
                     </button>
-                    {submitError && <p role="alert" className="text-sm text-red-700 text-center">{submitError}</p>}
-                    <p className="text-[11px] text-slate-500 text-center pt-1 leading-relaxed">
-                      *Notice: Displayed machinery prices are indicative benchmarks subject to raw material and customization revisions. Official commercial quotation will be confirmed upon RFQ review.
+                    {submitError && <p role="alert" className="text-xs text-red-700 font-medium text-center">{submitError}</p>}
+                    <p className="text-[11px] text-slate-600 text-center pt-1 leading-relaxed">
+                      Privacy notice: Used solely by Vedanta Technologies to prepare your engineering quotation & CAD layout — never sold or shared with brokers. Indicative pricing is subject to raw material & mould revisions.
                     </p>
                   </div>
                 </form>

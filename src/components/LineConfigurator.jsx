@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Calculator, 
   Settings, 
@@ -11,9 +12,11 @@ import {
   FileText, 
   Check, 
   Layers,
-  Info
+  Info,
+  ArrowRight
 } from 'lucide-react';
 import PricingDisclaimer from './PricingDisclaimer';
+import { MONTHLY_WORKING_DAYS, MARGIN_PER_UNIT_BY_CATEGORY } from '../data/benchmarks';
 
 export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
   // State variables for buyer requirements
@@ -52,26 +55,30 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
   let estimatedTurnkeyCapEx = '₹38.0L - ₹48.0L';
 
   if (beverageType === 'jar') {
+    const unitsNeeded = Math.max(1, Math.ceil(requiredBPH / 130));
     recommendedBlower = {
       code: 'VT-BLOW-JAR20',
-      name: 'Vedanta V-Blow 20L Semi-Auto Jar Blower (1-Cavity)',
-      speed: '120 Jars/Hour',
-      price: '₹4.5L - ₹6.5L',
-      power: '22 kW',
-      air: '25 Bar, 45 CFM'
+      name:
+        unitsNeeded > 1
+          ? `${unitsNeeded} × Vedanta V-Blow 20L Jar Blowers (${unitsNeeded}-Unit Line)`
+          : 'Vedanta V-Blow 20L Semi-Auto Jar Blower (1-Cavity)',
+      speed: unitsNeeded > 1 ? `${unitsNeeded * 90} - ${unitsNeeded * 140} Jars/Hour` : '90 - 140 Jars/Hour',
+      price: unitsNeeded > 1 ? `₹${(unitsNeeded * 4.5).toFixed(1)}L - ₹${(unitsNeeded * 6.5).toFixed(1)}L` : '₹4.5L - ₹6.5L',
+      power: `${unitsNeeded * 24} kW`,
+      air: '25 - 32 Bar, 45+ CFM'
     };
     recommendedRFC = {
       name: 'Automatic 20L Jar 5-Stage Washing, Filling & Capping Unit',
-      speed: '150 - 200 JPH',
-      price: '₹6.5L - ₹9.0L',
+      speed: requiredBPH > 200 ? '250 - 300 JPH' : '150 - 200 JPH',
+      price: requiredBPH > 200 ? '₹8.5L - ₹11.5L' : '₹6.5L - ₹9.0L',
       filling: 'Automatic Internal Sanitization & 55mm Press Capping'
     };
-    recommendedRO = '2,000 LPH RO Water Treatment Plant';
-    recommendedCompressor = '25 Bar 15 HP High-Pressure Air Unit';
-    recommendedChiller = '3 TR Chiller';
-    estimatedFloorArea = '1,800 - 2,400 sq. ft.';
-    totalConnectedKW = 42;
-    estimatedTurnkeyCapEx = '₹18.0L - ₹25.0L';
+    recommendedRO = requiredBPH > 200 ? '4,000 LPH RO Water Treatment Plant' : '2,000 LPH RO Water Treatment Plant';
+    recommendedCompressor = unitsNeeded > 1 ? '25-32 Bar Dual Compressor Bank' : '25 Bar 20 HP High-Pressure Air Unit';
+    recommendedChiller = unitsNeeded > 1 ? '5 TR Industrial Chiller' : '3 TR Chiller';
+    estimatedFloorArea = unitsNeeded > 1 ? '2,200 - 2,800 sq. ft.' : '1,600 - 2,200 sq. ft.';
+    totalConnectedKW = unitsNeeded * 24 + 18;
+    estimatedTurnkeyCapEx = unitsNeeded > 1 ? '₹25.0L - ₹34.0L' : '₹18.0L - ₹25.0L';
   } else if (requiredBPH <= 1200) {
     recommendedBlower = {
       code: 'VT-BLOW-S2',
@@ -158,18 +165,20 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
     estimatedTurnkeyCapEx = '₹65.0L - ₹85.0L';
   }
 
-  // Adjust for CSD
+  // Adjust for CSD or Juice scaling with line output
   if (beverageType === 'csd') {
     recommendedRFC.name = `Isobaric Counter-Pressure ${recommendedRFC.speed.split('(')[0]} Monoblock with CO2 Carbonator`;
-    estimatedTurnkeyCapEx = '₹42.0L - ₹54.0L';
+    estimatedTurnkeyCapEx =
+      requiredBPH <= 2400 ? '₹34.0L - ₹42.0L' : requiredBPH <= 5000 ? '₹42.0L - ₹54.0L' : '₹72.0L - ₹92.0L';
   } else if (beverageType === 'juice') {
     recommendedRFC.name = `Hot-Fill / Vacuum Juice ${recommendedRFC.speed.split('(')[0]} Monoblock with Recirculation`;
-    estimatedTurnkeyCapEx = '₹45.0L - ₹58.0L';
+    estimatedTurnkeyCapEx =
+      requiredBPH <= 2400 ? '₹36.0L - ₹45.0L' : requiredBPH <= 5000 ? '₹45.0L - ₹58.0L' : '₹75.0L - ₹96.0L';
   }
 
-  // Calculate Unit Economics Margin
-  const profitPerBottle = beverageType === 'jar' ? 14.5 : (beverageType === 'csd' ? 3.8 : 2.6);
-  const estimatedMonthlyGrossMarginLakhs = ((dailyBottles * 26 * profitPerBottle) / 100000).toFixed(1);
+  // Calculate Unit Economics Margin from shared benchmark SSoT
+  const profitPerUnit = MARGIN_PER_UNIT_BY_CATEGORY[beverageType] ?? MARGIN_PER_UNIT_BY_CATEGORY.water;
+  const estimatedMonthlyGrossMarginLakhs = ((dailyBottles * MONTHLY_WORKING_DAYS * profitPerUnit) / 100000).toFixed(1);
 
   return (
     <section id="calculator" className={`${hideHeader ? 'py-4 lg:py-6' : 'py-16 lg:py-24 border-b border-slate-200'} bg-white relative`}>
@@ -217,9 +226,21 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                     role="radio"
                     aria-checked={beverageType === item.id}
                     onClick={() => {
+                      const prevType = beverageType;
                       setBeverageType(item.id);
-                      if (item.id === 'jar') setBottleSize('20 Litre Jar (5 Gallon)');
-                      else if (bottleSize === '20 Litre Jar (5 Gallon)' || bottleSize === '5 Litre Can') setBottleSize('500ml (Standard)');
+                      if (item.id === 'jar') {
+                        setBottleSize('20 Litre Jar (5 Gallon)');
+                        if (prevType !== 'jar' || dailyBottles > 3000) {
+                          setDailyBottles(1000);
+                        }
+                      } else {
+                        if (bottleSize === '20 Litre Jar (5 Gallon)' || bottleSize === '5 Litre Can') {
+                          setBottleSize('500ml (Standard)');
+                        }
+                        if (prevType === 'jar' && dailyBottles < 5000) {
+                          setDailyBottles(25000);
+                        }
+                      }
                     }}
                     className={`py-2.5 px-3 rounded-lg border text-left font-semibold transition-all ${
                       beverageType === item.id
@@ -290,21 +311,21 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               <input
                 id="config-production-slider"
                 type="range"
-                min={beverageType === 'jar' ? 500 : 5000}
-                max={beverageType === 'jar' ? 5000 : 100000}
+                min={beverageType === 'jar' ? 300 : 5000}
+                max={beverageType === 'jar' ? 3000 : 100000}
                 step={beverageType === 'jar' ? 100 : 2500}
                 value={dailyBottles}
                 aria-label="Target Daily Production"
-                aria-valuemin={beverageType === 'jar' ? 500 : 5000}
-                aria-valuemax={beverageType === 'jar' ? 5000 : 100000}
+                aria-valuemin={beverageType === 'jar' ? 300 : 5000}
+                aria-valuemax={beverageType === 'jar' ? 3000 : 100000}
                 aria-valuenow={dailyBottles}
                 onChange={(e) => setDailyBottles(Number(e.target.value))}
                 className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-700"
               />
               <div className="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
-                <span>{beverageType === 'jar' ? '500' : '5,000'}</span>
-                <span>{beverageType === 'jar' ? '2,500' : '50,000'}</span>
-                <span>{beverageType === 'jar' ? '5,000+' : '100,000+'}</span>
+                <span>{beverageType === 'jar' ? '300 Jars' : '5,000'}</span>
+                <span>{beverageType === 'jar' ? '1,500 Jars' : '50,000'}</span>
+                <span>{beverageType === 'jar' ? '3,000 Jars' : '100,000+'}</span>
               </div>
             </div>
 
@@ -321,7 +342,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                     role="radio"
                     aria-checked={shiftHours === hrs}
                     onClick={() => setShiftHours(hrs)}
-                    className={`py-2 rounded-lg border text-center font-mono font-bold transition-all ${
+                    className={`py-2 rounded-lg border text-center font-mono font-bold transition-all cursor-pointer ${
                       shiftHours === hrs
                         ? 'bg-blue-700 text-white border-blue-700 shadow-2xs'
                         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
@@ -338,7 +359,9 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               <div>
                 <span className="text-slate-600 font-medium">Required Hourly Output:</span>
                 <div className="text-base font-extrabold text-slate-900 font-mono mt-0.5">
-                  {requiredBPH.toLocaleString()} {beverageType === 'jar' ? 'JPH' : 'BPH'} ({requiredBPM} BPM)
+                  {beverageType === 'jar'
+                    ? `${requiredBPH.toLocaleString()} Jars / Hr`
+                    : `${requiredBPH.toLocaleString()} BPH (${requiredBPM} BPM)`}
                 </div>
               </div>
               <div className="text-right font-mono text-[11px] text-blue-800 bg-blue-100 border border-blue-200 px-2 py-1 rounded font-bold">
@@ -363,7 +386,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
             <div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-xl text-xs text-blue-950 flex items-start gap-2.5">
               <Info className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
-                <strong>First-Time Buyer Summary:</strong> Sizing for <strong>{dailyBottles.toLocaleString()} {beverageType === 'jar' ? 'jars/day' : 'bottles/day'}</strong> ({requiredBPM} BPM) requires a factory shed area of approx. <strong>{estimatedFloorArea}</strong> and an electrical power connection of <strong>{totalConnectedKW} kW</strong>.
+                <strong>First-Time Buyer Summary:</strong> Sizing for <strong>{dailyBottles.toLocaleString()} {beverageType === 'jar' ? 'jars/day' : 'bottles/day'}</strong> ({beverageType === 'jar' ? `${requiredBPH.toLocaleString()} JPH` : `${requiredBPM} BPM`}) requires a factory shed area of approx. <strong>{estimatedFloorArea}</strong> and an electrical power connection of <strong>{totalConnectedKW} kW</strong>.
               </p>
             </div>
 
@@ -449,7 +472,7 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
               </div>
             </div>
 
-            {/* Turnkey Scope Summary (Clean, human, uncluttered) */}
+            {/* Turnkey Scope Summary (Transparent benchmark link to ROI assumptions) */}
             <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-xs text-slate-700 flex items-start gap-2.5">
               <Layers className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
               <div className="space-y-1">
@@ -457,19 +480,27 @@ export default function LineConfigurator({ onOpenQuote, hideHeader = false }) {
                   Turnkey Scope: RO Water + Blow Moulder + Monoblock + BOPP Labeler + Packaging + BIS Lab.
                 </div>
                 <div className="font-mono text-[11px] text-emerald-700 font-bold">
-                  Estimated Operating Gross Margin: ~₹{estimatedMonthlyGrossMarginLakhs} Lakhs/month (@ 26 working days)
+                  Indicative Operating Gross Margin: ~₹{estimatedMonthlyGrossMarginLakhs} Lakhs/month (@ {MONTHLY_WORKING_DAYS} days × ₹{profitPerUnit.toFixed(2)}/unit ex-factory benchmark)
                 </div>
+                <Link
+                  to="/roi"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-800 hover:underline pt-0.5"
+                >
+                  <span>Inspect input cost breakdown & adjust wholesale rate in ROI Calculator</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
             </div>
 
             {/* Direct Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <button
+                type="button"
                 onClick={() => onOpenQuote(recommendedBlower.code)}
                 className="flex-1 flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 px-4 rounded-full shadow-sm transition-all cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
-                <span>Request Project Quotation & CAD Layout</span>
+                <span>Request Quotation & CAD Layout</span>
               </button>
 
               <a

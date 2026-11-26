@@ -55,7 +55,7 @@ export const VEDANTA_CATALOG = [
       "Machine Dimensions (L x W x H)": "2250 x 1750 x 1950 mm",
       "Machine Weight": "Approx. 3,800 kg"
     },
-    image: "/images/products/vt_blow_a4_oem.jpg",
+    image: "/images/products/vt_blow_a4_oem_v2.jpg",
     slug: "vedanta-v-blow-a4-fully-automatic-pet-blow-moulding-machine-4-cavity"
   },
   {
@@ -110,7 +110,7 @@ export const VEDANTA_CATALOG = [
       "Machine Dimensions (L x W x H)": "1900 x 1500 x 1850 mm",
       "Machine Weight": "Approx. 2,600 kg"
     },
-    image: "/images/products/vt_blow_a2_oem.jpg",
+    image: "/images/products/vt_blow_a2_oem_v2.jpg",
     slug: "vedanta-v-blow-a2-fully-automatic-pet-blow-moulding-machine-2-cavity"
   },
   {
@@ -164,7 +164,7 @@ export const VEDANTA_CATALOG = [
       "Machine Dimensions (L x W x H)": "2850 x 2100 x 2150 mm",
       "Machine Weight": "Approx. 5,200 kg"
     },
-    image: "/images/products/vt_blow_a6_oem.jpg",
+    image: "/images/products/vt_blow_a6_oem_v2.jpg",
     slug: "vedanta-v-blow-a6-high-speed-fully-automatic-pet-blow-moulding-machine-6-cavity"
   },
   {
@@ -218,7 +218,7 @@ export const VEDANTA_CATALOG = [
       "Machine Dimensions": "Blow Unit: 1400x650x1650 mm | Oven: 1600x600x1350 mm",
       "Total Weight": "Approx. 1,400 kg"
     },
-    image: "/images/products/vt_blow_s2_oem.jpg",
+    image: "/images/products/vt_blow_s2_oem_v2.jpg",
     slug: "vedanta-v-blow-s2-semi-automatic-pet-bottle-blowing-machine-2-cavity"
   },
   {
@@ -276,7 +276,7 @@ export const VEDANTA_CATALOG = [
       "Blowing Air Pressure": "20 to 25 Bar",
       "Total Connected Load": "12 kW"
     },
-    image: "/images/products/vt_blow_s2_ad_oem.jpg",
+    image: "/images/products/vt_blow_s2_ad_oem_v2.jpg",
     slug: "vedanta-v-blow-s2-auto-drop-semi-automatic-pet-blowing-machine-2-cavity"
   },
   {
@@ -325,7 +325,7 @@ export const VEDANTA_CATALOG = [
       "Total Connected Load": "18 kW",
       "Machine Weight": "Approx. 2,100 kg"
     },
-    image: "/images/products/vt_blow_s4_ad_oem.jpg",
+    image: "/images/products/vt_blow_s4_ad_oem_v2.jpg",
     slug: "vedanta-v-blow-s4-auto-drop-semi-automatic-pet-blowing-machine-4-cavity"
   },
   {
@@ -375,7 +375,7 @@ export const VEDANTA_CATALOG = [
       "Total Connected Load": "24 kW",
       "Machine Weight": "Approx. 2,400 kg"
     },
-    image: "/images/products/vt_blow_jar20_oem.jpg",
+    image: "/images/products/vt_blow_jar20_oem_v2.jpg",
     slug: "vedanta-v-blow-20l-semi-automatic-20-litre-jar-blowing-machine-5-gallon"
   },
   {
@@ -394,7 +394,7 @@ export const VEDANTA_CATALOG = [
     line_speed: "40 Bottles Per Minute (2,400 BPH)",
     automation_grade: "Integrated Fully Automatic Line",
     footprint_required: "1,800 - 2,500 sq. ft.",
-    power_required_kw: "55 kW - 65 kW",
+    power_required_kw: "38 kW Avg Running (55 kW Connected)",
     water_flow_rate_lph: "3,000 LPH Dual-Pass RO",
     lead_time_days: "25 to 30 Days",
     warranty: "12 Months Comprehensive On-Site Warranty + BIS Support",
@@ -420,7 +420,7 @@ export const VEDANTA_CATALOG = [
       "Chiller Unit": "5 TR Air-Cooled Water Chiller",
       "Floor Space": "Minimum 1,800 sq. ft. cleanroom layout"
     },
-    image: "/images/products/vt_turnkey_40bpm_oem.jpg",
+    image: "/images/products/vt_turnkey_40bpm_oem_v2.jpg",
     slug: "vedanta-complete-turnkey-packaged-drinking-water-plant-40-bpm-2400-bph"
   },
   {
@@ -439,7 +439,7 @@ export const VEDANTA_CATALOG = [
     line_speed: "60 Bottles Per Minute (3,600 BPH)",
     automation_grade: "Integrated Fully Automatic Line",
     footprint_required: "2,500 - 3,500 sq. ft.",
-    power_required_kw: "75 kW - 90 kW",
+    power_required_kw: "52 kW Avg Running (75 kW Connected)",
     water_flow_rate_lph: "5,000 LPH Dual-Pass RO",
     lead_time_days: "30 to 35 Days",
     warranty: "12 Months Comprehensive On-Site Warranty + BIS Support",
@@ -466,7 +466,7 @@ export const VEDANTA_CATALOG = [
       "Chiller Unit": "7.5 TR Industrial Water Chiller",
       "Floor Space": "Minimum 2,500 sq. ft."
     },
-    image: "/images/products/vt_turnkey_60bpm_oem.jpg",
+    image: "/images/products/vt_turnkey_60bpm_oem_v2.jpg",
     slug: "vedanta-complete-turnkey-packaged-drinking-water-plant-60-bpm-3600-bph"
   },
   {
@@ -485,7 +485,7 @@ export const VEDANTA_CATALOG = [
     line_speed: "120 Bottles Per Minute (7,200 BPH)",
     automation_grade: "Industrial High-Speed Rotary Plant",
     footprint_required: "4,500 - 6,000 sq. ft.",
-    power_required_kw: "120 kW - 145 kW",
+    power_required_kw: "95 kW Avg Running (125 kW Connected)",
     water_flow_rate_lph: "10,000 LPH RO System",
     lead_time_days: "45 to 60 Days",
     warranty: "12 Months Comprehensive On-Site Warranty + BIS Support",
@@ -512,7 +512,7 @@ export const VEDANTA_CATALOG = [
       "Chiller Unit": "10 TR Industrial Air-Cooled Chiller",
       "Floor Space": "Minimum 4,500 sq. ft."
     },
-    image: "/images/products/vt_turnkey_120bpm_oem.jpg",
+    image: "/images/products/vt_turnkey_120bpm_oem_v2.jpg",
     slug: "vedanta-high-speed-rotary-turnkey-mineral-water-plant-120-bpm-7200-bph"
   },
   {
@@ -531,7 +531,7 @@ export const VEDANTA_CATALOG = [
     line_speed: "60 Bottles Per Minute (CSD & Soda)",
     automation_grade: "Fully Automatic Isobaric Counter-Pressure Line",
     footprint_required: "3,000 - 4,000 sq. ft.",
-    power_required_kw: "85 kW - 105 kW",
+    power_required_kw: "65 kW Avg Running (85 kW Connected)",
     lead_time_days: "35 to 45 Days",
     warranty: "12 Months Comprehensive On-Site Warranty",
     description: "Designed for carbonated soft drinks, flavored sodas, sparkling water, and energy drinks. Incorporates an isobaric counter-pressure RFC Monoblock, high-capacity CO2 carbonator/blender, syrup preparation jacketed tanks, and specialized blow moulds featuring petaloid bases to withstand internal pressure up to 4.5 Gas Volumes.",
@@ -557,7 +557,7 @@ export const VEDANTA_CATALOG = [
       "Secondary Packaging": "Automatic Web-Sealer Shrink Bundler",
       "Floor Space": "Minimum 3,000 sq. ft."
     },
-    image: "/images/products/vt_csd_60bpm_oem.jpg",
+    image: "/images/products/vt_csd_60bpm_oem_v2.jpg",
     slug: "vedanta-complete-carbonated-soft-drink-csd-soda-bottling-plant-60-bpm"
   },
   {
@@ -600,7 +600,7 @@ export const VEDANTA_CATALOG = [
       "Total Connected Load": "7.5 kW (including glue melter)",
       "Machine Weight": "Approx. 1,600 kg"
     },
-    image: "/images/products/vt_label_bopp_oem.jpg",
+    image: "/images/products/vt_label_bopp_oem_v2.jpg",
     slug: "vedanta-automatic-rotary-hot-melt-bopp-labeling-machine-120-bpm"
   },
   {
@@ -642,7 +642,7 @@ export const VEDANTA_CATALOG = [
       "Operating Air Pressure": "6 to 8 Bar",
       "Machine Weight": "Approx. 1,200 kg"
     },
-    image: "/images/products/vt_pack_shrink_oem.jpg",
+    image: "/images/products/vt_pack_shrink_oem_v2.jpg",
     slug: "vedanta-automatic-web-sealer-shrink-wrapping-machine-with-heat-tunnel"
   },
   {
@@ -683,7 +683,7 @@ export const VEDANTA_CATALOG = [
       "Filtration Stages": "Pre-filter (1 Micron) + Fine filter (0.01 Micron) + Active Carbon filter",
       "Cooling Type": "Air-cooled with deep-finned cylinder intercoolers"
     },
-    image: "/images/products/vt_util_comp30_oem.jpg",
+    image: "/images/products/vt_util_comp30_oem_v2.jpg",
     slug: "vedanta-30-bar-reciprocating-high-pressure-air-compressor-system"
   },
   {
@@ -726,7 +726,7 @@ export const VEDANTA_CATALOG = [
       "Dimensions (L x W x H)": "1100 x 750 x 1250 mm",
       "Machine Weight": "Approx. 320 kg"
     },
-    image: "/images/products/vt_util_chill5_oem.jpg",
+    image: "/images/products/vt_util_chill5_oem_v2.jpg",
     slug: "vedanta-5-tr-industrial-air-cooled-water-chiller"
   },
   {
@@ -752,7 +752,7 @@ export const VEDANTA_CATALOG = [
       "FSSAI Compliance and Daily Batch Release Testing"
     ],
     usps: [
-      "100% compliant equipment list audited against Bureau of Indian Standards IS:14543 Annex requirements",
+      "Equipment list aligned with Bureau of Indian Standards IS:14543 Annex requirements",
       "Supplied with NABL-traceable calibration certificates required by BIS inspecting officers",
       "Includes complete glassware, chemical reagents, nutrient media, and incubation equipment",
       "Hands-on SOP documentation and chemist practical training provided on-site"
@@ -764,7 +764,7 @@ export const VEDANTA_CATALOG = [
       "Laboratory Blueprints": "Hygienic dual-room partition drawings with positive air pressure airlocks",
       "Documentation Support": "Standard Operating Procedure (SOP) manuals and BIS inspection logbook templates"
     },
-    image: "/images/products/vt_lab_bis_studio.jpg",
+    image: "/images/products/vt_lab_bis_oem_v2.jpg",
     slug: "vedanta-complete-bis-is-14543-turnkey-testing-laboratory-setup"
   }
 ];

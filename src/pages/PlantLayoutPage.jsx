@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import MetaSEO from '../components/MetaSEO';
 import PlantCadFlow from '../components/PlantCadFlow';
-import { Factory, Layers, Calculator, ArrowRight, FileText } from 'lucide-react';
+import { Layers, Calculator, ArrowRight, FileText } from 'lucide-react';
 
 export default function PlantLayoutPage({ onOpenQuote }) {
   const layoutSchema = {
@@ -36,25 +36,9 @@ export default function PlantLayoutPage({ onOpenQuote }) {
         breadcrumbs={breadcrumbs}
       />
 
-      {/* Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-8 sm:mb-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-semibold">
-            <Factory className="w-3.5 h-3.5 text-blue-700" />
-            ENGINEERING BLUEPRINT
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight">
-            Turnkey Bottling Plant Layout & CAD Flow
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Interactive 8-stage industrial automation journey from raw borehole water purification to boxed, palletized finished product.
-          </p>
-        </div>
-      </div>
-
-      {/* Interactive Plant CAD Flow Core Tool */}
+      {/* Interactive Plant CAD Flow Core Tool (Single unified header inside PlantCadFlow) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <PlantCadFlow onOpenQuote={onOpenQuote} />
+        <PlantCadFlow onOpenQuote={onOpenQuote} isPagePrimary={true} />
       </div>
 
       {/* Spacious 2-Card Gateway */}

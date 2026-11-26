@@ -57,12 +57,12 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="mb-16">
+      <div className="mb-4">
         <FastEnquirySection />
       </div>
 
       {/* Embedded FAQ Section */}
-      <FaqSection limit={3} />
+      <FaqSection hideContactLink={true} limit={3} />
     </div>
   );
 }

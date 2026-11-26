@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause, Flame, Lock, Wind, ArrowDownCircle } from 'lucide-react';
+import { Play, Pause, Flame, Lock, Wind, ArrowDownCircle, Maximize2 } from 'lucide-react';
 
 const STAGES = [
   {
@@ -37,10 +37,18 @@ const STAGES = [
   }
 ];
 
-export default function AutoDropCycleVisualizer({ videoSrc }) {
+export default function AutoDropCycleVisualizer({ videoSrc, forceVideoSignal = 0 }) {
   const [activeView, setActiveView] = useState('animated'); // 'animated' | 'video'
   const [stage, setStage] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [prevSignal, setPrevSignal] = useState(forceVideoSignal);
+
+  if (forceVideoSignal !== prevSignal) {
+    setPrevSignal(forceVideoSignal);
+    if (forceVideoSignal > 0 && videoSrc) {
+      setActiveView('video');
+    }
+  }
 
   useEffect(() => {
     if (!isPlaying || activeView !== 'animated') return;
@@ -284,13 +292,19 @@ export default function AutoDropCycleVisualizer({ videoSrc }) {
               className="w-full max-w-4xl aspect-video rounded-xl bg-slate-50 shadow-xs border border-slate-200/80"
             />
           </div>
-          <div className="px-4 py-3 bg-white border-t border-slate-200 text-slate-600 text-xs flex flex-wrap items-center gap-4">
-            <span className="font-medium text-slate-700">
-              Clean White OEM factory run • Mellow audio • Click ⛶ inside player for full screen
+          <div className="px-4 py-3 bg-white border-t border-slate-200 text-slate-600 text-xs flex flex-wrap items-center justify-between gap-3">
+            <span className="font-medium text-slate-700 inline-flex items-center gap-1.5 flex-wrap">
+              <span>Vasai shop-floor + White OEM demo (18s)</span>
+              <span className="text-slate-300">•</span>
+              <span className="inline-flex items-center gap-1">
+                <span>Tap</span>
+                <Maximize2 className="w-3.5 h-3.5 text-slate-600 inline" aria-hidden="true" />
+                <span>in player for fullscreen</span>
+              </span>
             </span>
             <button
               type="button"
-              onClick={() => setView('animated')}
+              onClick={() => setActiveView('animated')}
               className="text-xs font-semibold text-blue-700 hover:text-blue-800 cursor-pointer"
             >
               View Schematic →

@@ -76,7 +76,7 @@ export default function CompliancePage({ onOpenQuote }) {
             BIS IS:14543 Compliance & In-House Testing Laboratory Setup
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            In India, selling packaged drinking water without an ISI Mark license under IS:14543 is legally prohibited. Vedanta Technologies designs, manufactures, and equips your on-site quality control lab with NABL-traceable instruments for guaranteed Bureau of Indian Standards inspection clearance.
+            In India, selling packaged drinking water without an ISI Mark license under IS:14543 is prohibited. Vedanta Technologies equips your on-site quality control laboratory with NABL-traceable testing instruments and hygienic zoning blueprints aligned with Bureau of Indian Standards requirements.
           </p>
         </div>
 

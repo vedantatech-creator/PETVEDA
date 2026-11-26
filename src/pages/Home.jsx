@@ -21,20 +21,25 @@ import PricingDisclaimer from '../components/PricingDisclaimer';
 const HERO_ROTATING_PHRASES = [
   'Flawless Bottling Automation.',
   'Servo Linear Precision.',
-  'High-Speed 4,800 BPH.',
+  '4,800 BPH Cycle Stability.',
   '25% Air Energy Recovery.',
-  'Turnkey BIS Engineering.'
+  'Turnkey BIS Readiness.'
 ];
 
 export default function Home({ onOpenQuote }) {
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     const timer = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % HERO_ROTATING_PHRASES.length);
-    }, 2800);
+    }, 3200);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   const flagships = VEDANTA_CATALOG.filter(m => 
     ['VT-BLOW-A4', 'VT-BLOW-A2', 'VT-TURNKEY-60BPM', 'VT-BLOW-JAR20'].includes(m.model_code)
@@ -64,7 +69,7 @@ export default function Home({ onOpenQuote }) {
         description="Leading Indian OEM manufacturer of Fully Automatic Servo PET Blow Moulding Machines (1,800 to 8,000 BPH), Turnkey Packaged Drinking Water Plants (40-120 BPM), and 20L Jar Lines in Vasai, Maharashtra."
         keywords="PET blow moulding machine manufacturer India, fully automatic pet bottle blowing machine price, 4 cavity pet blowing machine, mineral water bottling plant turnkey setup cost, 20 litre jar blowing machine, packaged drinking water machinery, CSD soda plant, Vedanta Technologies Vasai"
         canonicalUrl="https://vedantatechnologies.in/"
-        ogImage="https://vedantatechnologies.in/images/products/vt_blow_a4_oem.jpg"
+        ogImage="https://vedantatechnologies.in/images/products/vt_blow_a4_oem_v2.jpg"
         ogType="website"
         schemaData={homeFaqSchema}
         breadcrumbs={breadcrumbs}
@@ -80,47 +85,36 @@ export default function Home({ onOpenQuote }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto space-y-3 sm:space-y-4">
-            <motion.h1 
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight"
-            >
-              High-Speed PET Blow Moulding. <br className="hidden sm:inline" />
-              <span className="block mt-1 sm:mt-1.5 min-h-[1.5em] text-blue-700 relative">
-                <AnimatePresence mode="wait">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+              High-Speed PET Blow Moulding.
+              <span
+                className="block mt-1 sm:mt-1.5 min-h-[2.6em] sm:min-h-[1.5em] text-blue-700 relative"
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+              >
+                <AnimatePresence mode="sync" initial={false}>
                   <motion.span
                     key={phraseIndex}
-                    initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: -15, filter: 'blur(4px)' }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0.25, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="inline-block text-blue-700 font-black"
                   >
                     {HERO_ROTATING_PHRASES[phraseIndex]}
                   </motion.span>
                 </AnimatePresence>
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p 
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="text-xs sm:text-sm lg:text-base text-slate-600 max-w-xl mx-auto font-normal leading-relaxed px-2"
-            >
+            <p className="text-xs sm:text-sm lg:text-base text-slate-600 max-w-xl mx-auto font-normal leading-relaxed px-2">
               Engineered with servo-stepping accuracy, 8-zone infrared quartz heating, and integrated high-pressure air recovery. From raw preform to palletized product.
-            </motion.p>
+            </p>
 
             {/* Telemetry Indicator Chips */}
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-              className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-0.5"
-            >
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-0.5">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-800 shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-700 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-700" />
                 <span>4,800 BPH Speed</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-800 shadow-2xs">
@@ -133,79 +127,67 @@ export default function Home({ onOpenQuote }) {
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-800 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-700" />
-                <span>BIS & CE Ready</span>
+                <span>BIS IS:14543 Ready</span>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div 
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1.5 sm:pt-2"
-            >
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1.5 sm:pt-2">
               <Link
                 to="/machines"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm py-2.5 sm:py-3 px-5 sm:px-6 rounded-full shadow-sm hover:shadow transition-all"
               >
-                <span>Explore Full Machinery Catalog</span>
+                <span>Explore Machinery Catalog</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
               <button
+                type="button"
                 onClick={() => onOpenQuote()}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm py-2.5 sm:py-3 px-5 sm:px-6 rounded-full border border-slate-300 transition-all shadow-2xs cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-blue-700" />
-                <span>Request Quotation & CAD Layout</span>
+                <span>Request Quote & CAD Layout</span>
               </button>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Hero Flagship Hero Visual */}
-          <motion.div 
-            initial={false}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-10 sm:mt-14 max-w-5xl mx-auto industrial-card p-3 sm:p-8 bg-slate-50/80 border border-slate-200"
-          >
-            <div className="relative rounded-2xl overflow-hidden bg-white p-5 sm:p-10 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
-              <div className="space-y-3 sm:space-y-4 max-w-md w-full">
-                <span className="text-[10px] sm:text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200 inline-block">
-                  FLAGSHIP MODEL • VT-BLOW-A4
-                </span>
-                <h3 className="text-xl sm:text-3xl font-bold text-slate-950 tracking-tight leading-snug">
-                  4-Cavity Fully Automatic Stretch Blow Moulding Machine
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  High-speed 4,800 BPH linear machine featuring touch-screen Schneider/Delta PLC, infrared preform oven, and automatic preform elevator.
-                </p>
-                <div className="flex items-baseline gap-2.5 pt-1 sm:pt-2">
-                  <span className="text-xl sm:text-2xl font-black text-slate-950 font-mono">₹16.5L - ₹22.0L</span>
-                  <span className="text-xs text-slate-500 font-mono">+ 18% GST</span>
-                </div>
-                <div className="flex gap-3 pt-2">
-                  <Link
-                    to="/machine/vedanta-v-blow-a4-fully-automatic-pet-blow-moulding-machine-4-cavity"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800"
-                  >
-                    <span>View Technical Specifications</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </Link>
-                </div>
+          {/* Flagship Hero Visual Card (Clean single border frame, no double nesting) */}
+          <div className="mt-8 sm:mt-12 max-w-5xl mx-auto rounded-2xl overflow-hidden bg-slate-50/70 p-5 sm:p-8 lg:p-10 border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
+            <div className="space-y-3 sm:space-y-4 max-w-md w-full">
+              <span className="text-[11px] font-mono font-bold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200 inline-block">
+                FLAGSHIP MODEL • VT-BLOW-A4
+              </span>
+              <h3 className="text-xl sm:text-3xl font-bold text-slate-950 tracking-tight leading-snug">
+                4-Cavity Fully Automatic Stretch Blow Moulding Machine
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                High-speed 4,800 BPH linear machine featuring touch-screen Schneider/Delta PLC, infrared preform oven, and automatic preform elevator.
+              </p>
+              <div className="flex items-baseline gap-2.5 pt-1 sm:pt-2">
+                <span className="text-xl sm:text-2xl font-black text-slate-950 font-mono">₹16.5L - ₹22.0L</span>
+                <span className="text-xs text-slate-600 font-mono">+ 18% GST</span>
               </div>
-
-              <div className="w-full md:w-1/2 flex items-center justify-center p-2 sm:p-4">
-                <img
-                  src="/images/products/vt_blow_a4_oem.jpg"
-                  alt="Vedanta Technologies VT-BLOW-A4 4-Cavity Fully Automatic PET Blow Moulding Machine Vasai Maharashtra"
-                  width="480"
-                  height="360"
-                  loading="lazy"
-                  className="max-h-56 sm:max-h-72 w-auto object-contain filter contrast-105 hover:scale-105 transition-transform duration-500"
-                />
+              <div className="flex gap-3 pt-1">
+                <Link
+                  to="/machine/vedanta-v-blow-a4-fully-automatic-pet-blow-moulding-machine-4-cavity"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 py-1.5"
+                >
+                  <span>View Technical Specifications</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
-          </motion.div>
+
+            <div className="w-full md:w-1/2 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-4 sm:p-6">
+              <img
+                src="/images/products/vt_blow_a4_oem_v2.jpg"
+                alt="Vedanta Technologies VT-BLOW-A4 4-Cavity Fully Automatic PET Blow Moulding Machine Vasai Maharashtra"
+                width="480"
+                height="360"
+                className="max-h-56 sm:max-h-68 w-auto object-contain hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
 
           {/* 21st.dev Style Industrial Bottling Pipeline Workflow */}
           <div className="mt-8 sm:mt-12 max-w-5xl mx-auto">
@@ -322,17 +304,18 @@ export default function Home({ onOpenQuote }) {
                   </div>
 
                   <div className="space-y-1.5 sm:space-y-2">
-                    <span className="text-[10px] font-mono text-slate-500 uppercase block font-semibold">
+                    <span className="text-[11px] font-mono text-slate-600 uppercase block font-semibold">
                       {prod.category}
                     </span>
-                    <h3 className="text-sm font-bold text-slate-950 line-clamp-2 leading-snug">
+                    <h3 className="text-sm font-bold text-slate-950 leading-snug">
                       {prod.name}
                     </h3>
                     <div className="pt-1.5 sm:pt-2">
-                      <span className="text-xs text-slate-500 uppercase font-mono block text-[10px]">Indicative Price:</span>
+                      <span className="text-[11px] text-slate-600 uppercase font-mono block">Indicative Ex-Factory:</span>
                       <span className="text-base sm:text-lg font-black text-slate-950 font-mono">
-                        {prod.price_range || prod.price_indicative}
+                        {prod.price_indicative}
                       </span>
+                      <span className="block text-[11px] text-slate-600 font-mono">+ 18% GST</span>
                     </div>
                   </div>
                 </div>
@@ -342,15 +325,16 @@ export default function Home({ onOpenQuote }) {
                     to={`/machine/${prod.slug}`}
                     className="w-full flex items-center justify-center gap-1 bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-xs py-2.5 rounded-full border border-slate-300 transition-all shadow-2xs"
                   >
-                    <span>Specs</span>
+                    <span>View Specs</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
                   </Link>
 
                   <button
+                    type="button"
                     onClick={() => onOpenQuote(prod.model_code)}
                     className="w-full flex items-center justify-center gap-1 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-semibold text-xs py-2.5 rounded-full shadow-2xs hover:shadow-xs transition-all cursor-pointer"
                   >
-                    <span>Get Quote</span>
+                    <span>Request Quote</span>
                   </button>
                 </div>
               </div>

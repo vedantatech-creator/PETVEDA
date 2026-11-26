@@ -15,14 +15,14 @@ export default function TurnkeyPage({ onOpenQuote }) {
       idealFor: 'Regional startups, local water brands, contract packers',
       code: 'VT-TURNKEY-40BPM',
       specs: [
-        '2,000 LPH Dual-Pass Industrial RO Plant with Ozone/UV',
-        'V-Blow A2 Fully Automatic PET Blower (2,000 BPH)',
+        '3,000 LPH Dual-Pass Industrial RO Plant with Ozone/UV',
+        'V-Blow A4 (4-Cavity Fully Automatic PET Blower)',
         'RFC 12-12-4 Monoblock Filling Unit (SS316)',
         'Automatic BOPP Hot-Melt Labeling Machine',
         'Secondary Web Sealer & Shrink Tunnel',
         '30-Bar Reciprocating High Pressure Air Compressor'
       ],
-      tag: 'Best-Seller for Startups'
+      tag: 'Popular Commercial Line'
     },
     {
       name: '60 BPM High-Yield Bottling Plant',
@@ -32,8 +32,8 @@ export default function TurnkeyPage({ onOpenQuote }) {
       idealFor: 'Established beverage brands & multi-district distribution',
       code: 'VT-TURNKEY-60BPM',
       specs: [
-        '4,000 LPH High-Rejection RO Purification Plant',
-        'V-Blow A4 4-Cavity Servo Blow Moulder (4,000 BPH)',
+        '5,000 LPH High-Rejection RO Purification Plant',
+        'V-Blow A4 4-Cavity Servo Blow Moulder (up to 4,800 BPH)',
         'RFC 16-16-5 Monoblock with HEPA Clean Enclosure',
         'High-Speed Rotary BOPP Labeler (80 BPM)',
         'Continuous Inkjet (CIJ) Batch Coder',

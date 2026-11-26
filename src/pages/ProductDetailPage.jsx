@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { 
-  CheckCircle2, 
-  FileText, 
-  MessageSquare, 
-  ShieldCheck, 
+import {
+  CheckCircle2,
+  FileText,
+  MessageSquare,
+  ShieldCheck,
   ChevronRight,
   Play,
-  Layers
+  Layers,
+  Printer
 } from 'lucide-react';
 import MetaSEO from '../components/MetaSEO';
 import FaqSection from '../components/FaqSection';
 import { VEDANTA_CATALOG } from '../data/catalog';
+import { VEDANTA_INFO } from '../data/benchmarks';
 import PricingDisclaimer from '../components/PricingDisclaimer';
 import SpecTooltip from '../components/SpecTooltip';
 import AutoDropCycleVisualizer from '../components/AutoDropCycleVisualizer';
@@ -20,44 +22,51 @@ const SPEC_DEFINITIONS = {
   'Theoretical Output': 'Maximum blown containers per hour under optimal cycle timing and standard 500ml preform weight.',
   'Blowing Air Pressure': 'High-pressure air (25 to 35 Bar / ~500 PSI) delivered by a dedicated 3-stage compressor to form the bottle in the mould.',
   'Low Pressure Air': 'Standard 8-10 Bar utility air used for pneumatic cylinder movements, toggle clamping, and auto-ejection.',
-  'Total Connected Load': 'Total peak electrical power (kW) required to run the infrared heating ovens, servo motors, and electronics.',
-  'Clamping Force': 'Hydraulic or mechanical toggle tonnage required to keep mold platens sealed tight against blowing pressure with zero parting-line flash.',
-  'Heating Zones': 'Independent infrared quartz heating channels that can be fine-tuned along the preform neck, body, and base.',
-  'Clamping Cylinder': 'Primary pneumatic/hydraulic cylinder generating tonnage to hold the mould closed without parting-line flash.',
-  'Tie-Rods': 'Four high-tensile steel shafts guiding platen alignment so bottles blow evenly without neck tilt.',
-  'PLC Controller': 'Industrial programmable controller managing preform heating timing, stretching stroke, and blowing pressure steps.'
+  'Total Connected Load': 'Peak electrical power (kW) required to run infrared heating ovens, servo motors, and controls.',
+  'Clamping Force': 'Mechanical toggle or hydraulic tonnage keeping mould platens sealed tight against blowing pressure.',
+  'Heating Zones': 'Independent infrared quartz heating channels fine-tuned along the preform neck, body, and base.',
+  'Clamping Cylinder': 'Primary pneumatic/hydraulic cylinder generating tonnage to hold the mould closed without parting flash.',
+  'Tie-Rods': 'Four high-tensile chrome shafts guiding platen alignment so bottles blow evenly without neck tilt.',
+  'PLC Controller': 'Industrial programmable controller managing preform heating timing, stretching stroke, and blow steps.'
 };
+
+function getContextualFaqCategories(category = '') {
+  const c = category.toLowerCase();
+  if (c.includes('turnkey')) return ['Turnkey Project Cost', 'Compliance & BIS', 'Service & Support'];
+  if (c.includes('laboratory') || c.includes('regulatory')) return ['Compliance & BIS', 'Turnkey Project Cost', 'Service & Support'];
+  return ['Pricing & Investment', 'Technical & Power', 'Operations & Tooling'];
+}
 
 export default function ProductDetailPage({ onOpenQuote }) {
   const { modelCode } = useParams();
-  const [activeTab, setActiveTab] = useState('specs'); // 'specs', 'usps', 'applications'
+  const [activeTab, setActiveTab] = useState('specs');
+  const [videoSignal, setVideoSignal] = useState(0);
 
-  // Match by model_code OR by SEO slug
   const product = VEDANTA_CATALOG.find(
-    m => m.model_code.toLowerCase() === (modelCode || '').toLowerCase() ||
-         m.slug.toLowerCase() === (modelCode || '').toLowerCase()
+    (m) =>
+      m.model_code.toLowerCase() === (modelCode || '').toLowerCase() ||
+      m.slug.toLowerCase() === (modelCode || '').toLowerCase()
   );
 
-  // Early null guard to prevent unhandled TypeError on invalid slugs
   if (!product) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center max-w-2xl mx-auto">
-        <MetaSEO 
+        <MetaSEO
           title="Machine Model Not Found | Vedanta Technologies"
           description="The requested machinery model could not be found. Browse our full PET blow moulding catalog."
           canonicalUrl="https://vedantatechnologies.in/machines"
         />
-        <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4 border border-slate-200 shadow-2xs">
-          <Layers className="w-8 h-8 text-slate-500" />
+        <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500 mb-4 border border-slate-200 shadow-2xs">
+          <Layers className="w-8 h-8" />
         </div>
-        <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200 mb-3">
+        <span className="text-xs font-semibold text-blue-800 bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200 mb-3">
           Catalog Resolution Notice
         </span>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 mb-2">
           Machine Model Not Found
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 mb-6 max-w-md">
-          The requested model "{modelCode}" does not match our current production catalog or has been moved.
+          The requested model "{modelCode}" does not match our active production catalog or has moved.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -70,7 +79,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
             to="/contact"
             className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs py-2.5 px-5 rounded-full border border-slate-300 transition-colors shadow-2xs"
           >
-            <span>Inquire with Factory Sales</span>
+            <span>Contact Factory Engineering</span>
           </Link>
         </div>
       </div>
@@ -79,56 +88,59 @@ export default function ProductDetailPage({ onOpenQuote }) {
 
   const handleWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hello Vedanta Technologies, I am inquiring about model ${product.model_code}: ${product.name}. Please share pricing, machine delivery lead time, and technical brochure.`
+      `Hello Vedanta Technologies, I am inquiring about model ${product.model_code}: ${product.name}. Please share pricing, lead time, and technical brochure.`
     );
-    window.open(`https://wa.me/918850848971?text=${text}`, '_blank');
+    window.open(`https://wa.me/${VEDANTA_INFO.whatsappDigits}?text=${text}`, '_blank');
   };
 
-  const handleVideoRequest = () => {
-    const text = encodeURIComponent(
-      `Hello Vedanta Technologies, I am viewing model ${product.model_code}: ${product.name}. Please send me a 60-second video of this machine running at your Vasai facility, along with direct factory pricing.`
-    );
-    window.open(`https://wa.me/918850848971?text=${text}`, '_blank');
+  const handleVideoAction = () => {
+    if (product.video) {
+      setVideoSignal((s) => s + 1);
+      const el = document.getElementById('machine-demo');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      const text = encodeURIComponent(
+        `Hello Vedanta Technologies, please share a factory trial video of ${product.model_code}: ${product.name} on WhatsApp.`
+      );
+      window.open(`https://wa.me/${VEDANTA_INFO.whatsappDigits}?text=${text}`, '_blank');
+    }
+  };
+
+  const handlePrintDatasheet = () => {
+    if (typeof window !== 'undefined' && window.print) {
+      window.print();
+    }
   };
 
   const related = VEDANTA_CATALOG.filter(
-    m => m.category === product.category && m.model_code !== product.model_code
+    (m) => m.category === product.category && m.model_code !== product.model_code
   ).slice(0, 3);
 
-  // High-Resolution Schema.org Product Rich Snippet
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": product.name,
-    "image": [
-      `https://vedantatechnologies.in${product.image}`
-    ],
-    "description": product.description,
-    "sku": product.model_code,
-    "mpn": product.model_code,
-    "brand": {
-      "@type": "Brand",
-      "name": "Vedanta Technologies"
-    },
-    "category": product.category,
-    "offers": {
+    name: product.name,
+    image: [`https://vedantatechnologies.in${product.image}`],
+    description: product.description,
+    sku: product.model_code,
+    mpn: product.model_code,
+    brand: { "@type": "Brand", name: VEDANTA_INFO.brandName },
+    category: product.category,
+    offers: {
       "@type": "AggregateOffer",
-      "priceCurrency": "INR",
-      "lowPrice": product.price_value_lakhs ? product.price_value_lakhs * 100000 : 1500000,
-      "highPrice": (product.price_value_lakhs ? product.price_value_lakhs * 100000 : 1500000) * 1.35,
-      "offerCount": "1",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "priceValidUntil": "2027-12-31",
-      "seller": {
-        "@type": "Organization",
-        "name": "Vedanta Technologies"
-      }
+      priceCurrency: "INR",
+      lowPrice: product.price_value_lakhs ? product.price_value_lakhs * 100000 : 1500000,
+      highPrice: (product.price_value_lakhs ? product.price_value_lakhs * 100000 : 1500000) * 1.35,
+      offerCount: "1",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      priceValidUntil: "2027-12-31",
+      seller: { "@type": "Organization", name: VEDANTA_INFO.brandName }
     },
-    "additionalProperty": Object.entries(product.specifications || {}).map(([key, val]) => ({
+    additionalProperty: Object.entries(product.specifications || {}).map(([key, val]) => ({
       "@type": "PropertyValue",
-      "name": key,
-      "value": val
+      name: key,
+      value: val
     }))
   };
 
@@ -139,11 +151,11 @@ export default function ProductDetailPage({ onOpenQuote }) {
   ];
 
   return (
-    <div className="bg-white min-h-screen py-6 sm:py-8 lg:py-14">
-      <MetaSEO 
+    <div className="bg-white min-h-screen py-6 sm:py-8 lg:py-12">
+      <MetaSEO
         title={`${product.model_code} | ${product.name}`}
-        description={`${product.name} manufactured by Vedanta Technologies in Vasai, Maharashtra. Speed: ${product.production_capacity_bph || product.line_speed}. Indicative Price: ${product.price_range}. Total Connected Load: ${product.total_connected_load_kw || product.power_required_kw || 'N/A'}.`}
-        keywords={`${product.name}, ${product.model_code}, ${product.sub_category}, PET blow moulding machine India, PET bottle machine price, Vedanta Technologies`}
+        description={`${product.name} manufactured by Vedanta Technologies in Vasai, Maharashtra. Speed: ${product.production_capacity_bph || product.line_speed}. Indicative Ex-Factory Price: ${product.price_indicative}. Total Connected Load: ${product.total_connected_load_kw || product.power_required_kw || 'Standard'}.`}
+        keywords={`${product.name}, ${product.model_code}, ${product.sub_category}, PET blow moulding machine India, Vedanta Technologies`}
         canonicalUrl={`https://vedantatechnologies.in/machine/${product.slug}`}
         ogImage={`https://vedantatechnologies.in${product.image}`}
         ogType="product"
@@ -151,9 +163,23 @@ export default function ProductDetailPage({ onOpenQuote }) {
         breadcrumbs={breadcrumbs}
       />
 
+      {/* Print-Only OEM Datasheet Header */}
+      <div className="hidden print:block border-b-2 border-slate-900 pb-4 mb-6 max-w-7xl mx-auto px-4">
+        <div className="flex justify-between items-start">
+          <div>
+            <div className="text-lg font-black uppercase tracking-tight text-slate-950">{VEDANTA_INFO.brandName}</div>
+            <div className="text-xs font-mono text-slate-600">{VEDANTA_INFO.addressFull}</div>
+          </div>
+          <div className="text-right text-xs font-mono text-slate-700">
+            <div>GSTIN: {VEDANTA_INFO.gstin}</div>
+            <div>{VEDANTA_INFO.phoneDisplay} | {VEDANTA_INFO.email}</div>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Breadcrumb Navigation (Mobile Wrap Friendly) */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-500 mb-5 sm:mb-6 flex-wrap">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="no-print flex items-center gap-1.5 sm:gap-2 text-xs text-slate-600 mb-5 flex-wrap">
           <Link to="/" className="hover:text-blue-700 transition-colors">Home</Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
           <Link to="/machines" className="hover:text-blue-700 transition-colors">Machinery</Link>
@@ -161,32 +187,32 @@ export default function ProductDetailPage({ onOpenQuote }) {
           <span className="font-mono text-slate-900 font-semibold truncate max-w-[180px] sm:max-w-none">{product.model_code}</span>
         </nav>
 
-        {/* Product Title Section */}
-        <div className="space-y-2 mb-6 sm:mb-8">
+        {/* Title */}
+        <div className="space-y-2 mb-6 sm:mb-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-mono font-bold text-blue-800 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
               {product.model_code}
             </span>
-            <span className="text-xs text-slate-500 font-medium">
+            <span className="text-xs text-slate-600 font-medium">
               {product.series} • {product.sub_category}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-tight">
             {product.name}
           </h1>
         </div>
 
-        {/* Floating Quick Summary Bar */}
-        <div className="industrial-card p-4 sm:p-5 bg-slate-50/80 border border-slate-200 mb-8 sm:mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        {/* Summary & Action Bar */}
+        <div className="industrial-card p-4 sm:p-5 bg-slate-50/80 border border-slate-200 mb-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
             <div>
-              <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Ex-Factory Vasai Price:</span>
-              <span className="text-xl sm:text-2xl font-black text-slate-950 font-mono">
-                {product.price_range || product.price_indicative}
+              <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Ex-Factory Vasai Benchmark:</span>
+              <span className="text-xl sm:text-2xl font-black text-slate-950 font-mono whitespace-nowrap">
+                {product.price_indicative}
               </span>
             </div>
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-slate-600 font-mono">
               + {product.gst_rate || '18% GST Applicable'}
             </span>
             {product.lead_time_days && (
@@ -196,54 +222,68 @@ export default function ProductDetailPage({ onOpenQuote }) {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div className="no-print grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
             <button
+              type="button"
               onClick={() => onOpenQuote(product.model_code)}
-              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-3 sm:py-2.5 px-4 sm:px-5 rounded-full shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs py-2.5 px-4 rounded-full shadow-2xs transition-all cursor-pointer whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Request Quotation</span>
+              <FileText className="w-3.5 h-3.5 shrink-0" />
+              <span>Request Quote</span>
             </button>
 
             <button
-              onClick={handleVideoRequest}
-              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-semibold text-xs py-3 sm:py-2.5 px-4 rounded-full transition-all cursor-pointer shadow-2xs"
+              type="button"
+              onClick={handlePrintDatasheet}
+              className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs py-2.5 px-4 rounded-full transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+              title="Save or Print OEM Technical Datasheet PDF"
             >
-              <Play className="w-3.5 h-3.5 text-blue-700 fill-blue-700" />
-              <span>Get 60s Run Video</span>
+              <Printer className="w-3.5 h-3.5 text-slate-700 shrink-0" />
+              <span>PDF Datasheet</span>
             </button>
 
             <button
+              type="button"
+              onClick={handleVideoAction}
+              className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-semibold text-xs py-2.5 px-4 rounded-full transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+            >
+              <Play className="w-3.5 h-3.5 text-blue-700 fill-blue-700 shrink-0" />
+              <span>{product.video ? 'Watch 18s Run Video' : 'Request Floor Video'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleWhatsApp}
-              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-xs py-3 sm:py-2.5 px-4 rounded-full transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-xs py-2.5 px-4 rounded-full transition-all cursor-pointer whitespace-nowrap"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-emerald-700" />
+              <MessageSquare className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               <span>WhatsApp Chat</span>
             </button>
           </div>
         </div>
 
         {/* Main Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-14 sm:mb-16">
-          {/* Machine Image Frame */}
-          <div className="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 h-64 sm:h-80 lg:h-96 flex items-center justify-center relative overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-12 sm:mb-14">
+          <div className="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-7 h-64 sm:h-80 lg:h-96 flex flex-col items-center justify-center relative overflow-hidden">
             <img
               src={product.image}
-              alt={`Vedanta Technologies ${product.name} ${product.model_code} manufactured in Vasai Maharashtra`}
+              alt={`Vedanta Technologies ${product.name} ${product.model_code}`}
               width="600"
               height="450"
               fetchPriority="high"
-              className="max-h-full max-w-full object-contain filter contrast-105"
+              className="max-h-full max-w-full object-contain"
             />
             <div className="absolute top-3 left-3 bg-white/95 px-2.5 py-0.5 rounded-full text-[11px] text-slate-700 border border-slate-200 font-mono font-semibold shadow-2xs">
               {product.production_capacity_bph ? product.production_capacity_bph.split('(')[0] : product.line_speed}
             </div>
+            <div className="no-print absolute bottom-2.5 right-3 text-[11px] text-slate-600 font-medium bg-white/90 px-2.5 py-0.5 rounded-full border border-slate-200">
+              OEM Configuration Preview
+            </div>
           </div>
 
-          {/* Quick Specifications Matrix */}
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
             <div>
-              <h2 className="text-xs sm:text-sm font-mono uppercase tracking-wider text-slate-500 font-bold mb-2">
+              <h2 className="text-xs sm:text-sm font-mono uppercase tracking-wider text-slate-600 font-bold mb-2">
                 Executive Overview
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
@@ -253,8 +293,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
 
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 text-xs">
               {(product.production_capacity_bph || product.line_speed) && (
-                <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Speed / Throughput</span>
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Speed / Throughput</span>
                   <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">
                     {product.production_capacity_bph || product.line_speed}
                   </span>
@@ -262,8 +302,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
               )}
 
               {(product.container_volume_range || product.water_flow_rate_lph || product.automation_grade) && (
-                <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">
                     {product.container_volume_range
                       ? 'Container Range'
                       : product.water_flow_rate_lph
@@ -277,8 +317,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
               )}
 
               {(product.blowing_pressure_bar || product.footprint_required) && (
-                <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">
                     {product.blowing_pressure_bar ? 'Blowing Pressure' : 'Plant Footprint'}
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono mt-0.5 block">
@@ -288,8 +328,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
               )}
 
               {(product.total_connected_load_kw || product.power_required_kw) && (
-                <div className="bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Connected Power</span>
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <span className="text-[11px] text-slate-600 uppercase font-mono block font-semibold">Power Requirement</span>
                   <span className="text-xs sm:text-sm font-bold text-blue-800 font-mono mt-0.5 block">
                     {product.total_connected_load_kw || product.power_required_kw}
                   </span>
@@ -300,48 +340,47 @@ export default function ProductDetailPage({ onOpenQuote }) {
             {product.warranty && (
               <div className="bg-slate-50 border border-slate-200 p-3 sm:p-3.5 rounded-xl text-xs text-slate-700 flex items-center gap-2.5 sm:gap-3">
                 <ShieldCheck className="w-5 h-5 text-blue-700 shrink-0" />
-                <span><strong>OEM Warranty:</strong> {product.warranty} with Pan-India service engineer coverage.</span>
+                <span><strong>OEM Warranty:</strong> {product.warranty} with Pan-India service engineer support.</span>
               </div>
             )}
           </div>
         </div>
 
-        {/* Interactive Animated Working Cycle & Video Demo (when available) */}
+        {/* Interactive Animated Working Cycle & Video Demo */}
         {(product.hasAnimatedDemo || product.video) && (
-          <AutoDropCycleVisualizer videoSrc={product.video} />
+          <div id="machine-demo" className="no-print">
+            <AutoDropCycleVisualizer videoSrc={product.video} forceVideoSignal={videoSignal} />
+          </div>
         )}
 
-        {/* Tabbed Engineering Data Section (Mobile Horizontal Scroll Tabs) */}
-        <div className="mb-16 sm:mb-20">
-          <div className="flex border-b border-slate-200 gap-2 mb-6 sm:mb-8 text-xs font-semibold overflow-x-auto whitespace-nowrap scrollbar-none pb-1">
+        {/* Tabbed Engineering Data (Print always shows Specifications table too) */}
+        <div className="mb-12 sm:mb-16">
+          <div className="no-print flex border-b border-slate-200 gap-2 mb-6 sm:mb-8 text-xs font-semibold overflow-x-auto whitespace-nowrap scrollbar-none pb-1">
             <button
+              type="button"
               onClick={() => setActiveTab('specs')}
               className={`pb-3 px-3 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-                activeTab === 'specs'
-                  ? 'border-blue-700 text-blue-700 font-bold'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                activeTab === 'specs' ? 'border-blue-700 text-blue-700 font-bold' : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
               Technical Specifications
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab('usps')}
               className={`pb-3 px-3 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-                activeTab === 'usps'
-                  ? 'border-blue-700 text-blue-700 font-bold'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                activeTab === 'usps' ? 'border-blue-700 text-blue-700 font-bold' : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
               Engineered Advantages
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab('applications')}
               className={`pb-3 px-3 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-                activeTab === 'applications'
-                  ? 'border-blue-700 text-blue-700 font-bold'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                activeTab === 'applications' ? 'border-blue-700 text-blue-700 font-bold' : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
               Target Applications
@@ -360,25 +399,18 @@ export default function ProductDetailPage({ onOpenQuote }) {
                       {Object.entries(product.specifications).map(([key, val], idx) => (
                         <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
                           <td className="p-3 border border-slate-200 font-semibold text-slate-800 w-1/3">
-                            {SPEC_DEFINITIONS[key] ? (
-                              <SpecTooltip term={key} definition={SPEC_DEFINITIONS[key]} />
-                            ) : (
-                              key
-                            )}
+                            {SPEC_DEFINITIONS[key] ? <SpecTooltip term={key} definition={SPEC_DEFINITIONS[key]} /> : key}
                           </td>
-                          <td className="p-3 border border-slate-200 text-slate-700 font-mono">
-                            {val}
-                          </td>
+                          <td className="p-3 border border-slate-200 text-slate-700 font-mono">{val}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
               ) : (
-                <p className="text-xs text-slate-500">Contact factory engineers for custom CAD drawings and parameter sheets.</p>
+                <p className="text-xs text-slate-600">Contact factory engineers for custom CAD drawings and parameter sheets.</p>
               )}
 
-              {/* Price Disclaimer Clause */}
               <PricingDisclaimer className="mt-5" />
             </div>
           )}
@@ -406,8 +438,8 @@ export default function ProductDetailPage({ onOpenQuote }) {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
                 {product.target_applications.map((app, idx) => (
-                  <div key={idx} className="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 font-semibold text-slate-900 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-700"></span>
+                  <div key={idx} className="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 font-semibold text-slate-900 flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-blue-700 shrink-0"></span>
                     <span>{app}</span>
                   </div>
                 ))}
@@ -418,7 +450,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
 
         {/* Related Equipment */}
         {related.length > 0 && (
-          <div className="border-t border-slate-200 pt-10 sm:pt-12 pb-12 sm:pb-16">
+          <div className="no-print border-t border-slate-200 pt-10 pb-12">
             <h3 className="text-lg sm:text-xl font-bold text-slate-950 mb-6">
               Complementary Machinery in {product.category}
             </h3>
@@ -429,7 +461,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
                   to={`/machine/${rel.slug}`}
                   className="industrial-card p-4 sm:p-5 bg-white border border-slate-200 group block hover:border-blue-700 transition-colors"
                 >
-                  <div className="h-36 sm:h-40 bg-slate-50 rounded-lg p-3 mb-3 flex items-center justify-center">
+                  <div className="h-40 bg-slate-50 rounded-lg p-3 mb-3 flex items-center justify-center">
                     <img
                       src={rel.image}
                       alt={`Vedanta ${rel.name}`}
@@ -440,7 +472,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
                     />
                   </div>
                   <div className="text-xs font-mono font-bold text-blue-800">{rel.model_code}</div>
-                  <div className="text-sm font-bold text-slate-950 mt-1 line-clamp-1">{rel.name}</div>
+                  <div className="text-sm font-bold text-slate-950 mt-1">{rel.name}</div>
                   <div className="text-xs font-mono font-bold text-slate-700 mt-2">{rel.price_indicative}</div>
                 </Link>
               ))}
@@ -449,8 +481,14 @@ export default function ProductDetailPage({ onOpenQuote }) {
         )}
       </div>
 
-      {/* Embedded FAQ Section with FAQPage Schema */}
-      <FaqSection onOpenQuote={onOpenQuote} limit={4} />
+      {/* Category-Prioritized Contextual FAQ */}
+      <div className="no-print">
+        <FaqSection
+          onOpenQuote={onOpenQuote}
+          preferredCategories={getContextualFaqCategories(product.category)}
+          limit={4}
+        />
+      </div>
     </div>
   );
 }

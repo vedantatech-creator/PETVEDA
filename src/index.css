@@ -92,3 +92,26 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* Clean Print / Save-as-PDF OEM Datasheet Layout */
+@media print {
+  header,
+  footer,
+  nav[aria-label="Mobile quick actions"],
+  aside[aria-label="Desktop Quick WhatsApp"],
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    overflow: visible !important;
+  }
+
+  .industrial-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

@@ -1,16 +1,21 @@
 // Master FAQ dataset for Vedanta Technologies
 // Used across FaqSection component and Schema.org FAQPage structured data
+import {
+  WATER_500ML_TOTAL_COST,
+  WATER_500ML_DEFAULT_WHOLESALE,
+  WATER_500ML_DEFAULT_MARGIN
+} from './benchmarks';
 
 export const VEDANTA_FAQS = [
   {
     category: "Pricing & Investment",
     question: "What is the price of a fully automatic PET blow moulding machine in India?",
-    answer: "Vedanta Technologies manufactures fully automatic PET blow moulding machines starting from ₹11,50,000 for a 2-cavity unit (2,400 BPH) up to ₹28,50,000 for high-speed 6-cavity servo models (7,200 - 8,500 BPH). Semi-automatic 2-cavity machines start from ₹3,20,000. All prices exclude 18% GST (HSN Code 84773000) and include preform elevator, standard mold, and 12-month comprehensive OEM warranty."
+    answer: "Vedanta Technologies manufactures fully automatic PET blow moulding machines starting from ₹11,00,000 for a 2-cavity unit (VT-BLOW-A2, 1,800 - 2,200 BPH) up to ₹28,00,000 - ₹36,00,000 for high-speed 6-cavity servo models (VT-BLOW-A6, 6,000 - 8,000 BPH). Semi-automatic 2-cavity models start at ₹3,00,000 for VT-BLOW-S2 Auto-Drop and ₹3,50,000 - ₹4,50,000 for VT-BLOW-S2. All prices exclude 18% GST (HSN Code 84773000) and include a 12-month comprehensive OEM warranty."
   },
   {
     category: "Turnkey Project Cost",
     question: "What is the total project cost to set up a 40 BPM mineral water bottling plant?",
-    answer: "A complete turnkey 40 BPM (2,400 bottles/hour) packaged drinking water plant costs approximately ₹24,50,000 to ₹31,00,000. This includes: 4-Cavity Semi/Auto PET blowing machine, 2,000 LPH RO water treatment plant with micron filters and UV/Ozone disinfection, 40 BPM RFC (Rinsing-Filling-Capping) monoblock triblock, online batch coding, shrink tunnel packaging, and complete on-site BIS IS:14543 testing laboratory apparatus."
+    answer: "A complete turnkey 40 BPM (2,400 bottles/hour) packaged drinking water plant (VT-TURNKEY-40BPM) is priced indicatively at ₹28,00,000 - ₹34,00,000. Scope includes a 3,000 LPH dual-pass RO water treatment system with UV/Ozone disinfection, VT-BLOW-A4 automatic PET blow moulder, RFC 12-12-4 SS316 monoblock, online batch coding, BOPP labeling, shrink tunnel packaging, and mandatory BIS IS:14543 laboratory setup."
   },
   {
     category: "Technical & Power",
@@ -30,7 +35,7 @@ export const VEDANTA_FAQS = [
   {
     category: "Profitability",
     question: "What is the expected profit margin per 500ml water bottle produced?",
-    answer: "The raw manufacturing cost for a 500ml packaged drinking water bottle in India is approximately ₹2.22 to ₹2.60 (Preform 11.5g: ₹1.25, Cap: ₹0.30, Label: ₹0.35, Electricity & RO: ₹0.22, Carton packing: ₹0.30). Wholesale distribution rates typically average ₹5.00 to ₹6.50 per bottle, yielding an operational gross margin of ₹2.70 to ₹3.90 per bottle before delivery logistics."
+    answer: `Based on our Indian 11.5g preform manufacturing benchmark, direct ex-factory production cost for a 500ml bottle is approximately ₹${WATER_500ML_TOTAL_COST.toFixed(2)} (Preform 11.5g: ₹1.44, Cap: ₹0.32, BOPP label: ₹0.18, Power & RO: ₹0.22, Shrink film: ₹0.24, Labor & spares: ₹0.20). At a typical wholesale dispatch rate of ₹${WATER_500ML_DEFAULT_WHOLESALE.toFixed(2)} (market range ₹4.80 - ₹6.50), ex-factory gross manufacturing margin averages ₹${WATER_500ML_DEFAULT_MARGIN.toFixed(2)} per bottle before outbound logistics, GST, and distribution discounts.`
   },
   {
     category: "Service & Support",

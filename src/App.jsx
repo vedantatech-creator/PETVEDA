@@ -68,11 +68,14 @@ export default function App() {
         <Footer onOpenQuote={handleOpenQuote} />
 
         {/* Request Official Quotation & CAD Layout Modal */}
-        <QuoteModal
-          isOpen={quoteModalOpen}
-          onClose={() => setQuoteModalOpen(false)}
-          defaultModel={quoteDefaultModel}
-        />
+        {quoteModalOpen && (
+          <QuoteModal
+            key={quoteDefaultModel || 'default'}
+            isOpen={quoteModalOpen}
+            onClose={() => setQuoteModalOpen(false)}
+            defaultModel={quoteDefaultModel}
+          />
+        )}
 
         {/* Desktop Floating WhatsApp Icon Button (stays cleanly inside outer gutter) */}
         <aside aria-label="Desktop Quick WhatsApp" className="hidden lg:flex fixed bottom-5 right-5 z-40 items-end">

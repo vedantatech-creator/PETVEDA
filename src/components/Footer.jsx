@@ -112,7 +112,22 @@ export default function Footer({ onOpenQuote }) {
               </li>
               <li>
                 <Link to="/calculator" className="hover:text-blue-700 transition-colors">
-                  Bottling Line Sizer & Utilities
+                  Line Sizer & CapEx Calculator
+                </Link>
+              </li>
+              <li>
+                <Link to="/roi" className="hover:text-blue-700 transition-colors">
+                  Bottle Profit & ROI Simulator
+                </Link>
+              </li>
+              <li>
+                <Link to="/compliance" className="hover:text-blue-700 transition-colors">
+                  BIS IS:14543 Compliance Lab
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides" className="hover:text-blue-700 transition-colors">
+                  Equipment Buyer Guides
                 </Link>
               </li>
               <li>
@@ -122,7 +137,7 @@ export default function Footer({ onOpenQuote }) {
               </li>
               <li>
                 <Link to="/contact" className="hover:text-blue-700 transition-colors">
-                  Direct RFQ Quotation
+                  Direct Factory RFQ
                 </Link>
               </li>
             </ul>
@@ -156,10 +171,11 @@ export default function Footer({ onOpenQuote }) {
 
             <div className="pt-2">
               <button
+                type="button"
                 onClick={() => onOpenQuote('CATALOG-DOWNLOAD')}
-                className="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-2.5 rounded-full text-xs font-semibold transition-colors shadow-2xs"
+                className="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-2.5 rounded-full text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
               >
-                Download Product Catalog (PDF)
+                Request Price List & Catalog
               </button>
             </div>
           </div>

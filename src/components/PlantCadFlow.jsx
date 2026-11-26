@@ -105,43 +105,56 @@ const FLOW_STEPS = [
   }
 ];
 
-export default function PlantCadFlow({ onOpenQuote }) {
+export default function PlantCadFlow({ onOpenQuote, isPagePrimary = false }) {
   const [activeStep, setActiveStep] = useState(2); // Default to Blow Moulding
 
   const current = FLOW_STEPS[activeStep];
 
   return (
-    <section id="line-flow" className="py-16 lg:py-24 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+    <section id="line-flow" className={`${isPagePrimary ? 'py-2 lg:py-4' : 'py-16 lg:py-24 border-b border-slate-200'} bg-white`}>
+      <div className={isPagePrimary ? '' : 'max-w-7xl mx-auto px-4 sm:px-8'}>
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
             <Factory className="w-3.5 h-3.5 text-blue-700" />
-            <span>Factory Floorplan & Engineering CAD Blueprint</span>
+            <span>Engineering Blueprint & Floorplan Flow</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-            Interactive Turnkey Bottling Line Blueprint
-          </h2>
+          {isPagePrimary ? (
+            <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+              Turnkey Bottling Plant Layout & CAD Flow
+            </h1>
+          ) : (
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+              Interactive Turnkey Bottling Line Blueprint
+            </h2>
+          )}
           <p className="text-slate-600 text-sm sm:text-base">
-            Click any processing phase below to inspect the engineered machinery specifications, power requirements, and regulatory compliance standards across a complete Vedanta bottling facility.
+            Click any stage below to inspect machinery specs, connected power, and BIS IS:14543 cleanroom zoning across an 8-stage line.
           </p>
         </div>
 
-        {/* Step Navigation Pill Strip */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-4 mb-8 scrollbar-none text-xs">
-          {FLOW_STEPS.map((step) => (
-            <button
-              key={step.id}
-              onClick={() => setActiveStep(step.id)}
-              className={`px-3.5 py-2 rounded-lg font-medium whitespace-nowrap transition-all text-xs ${
-                activeStep === step.id
-                  ? 'bg-blue-700 text-white shadow-2xs'
-                  : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 hover:border-slate-300'
-              }`}
-            >
-              {step.short}
-            </button>
-          ))}
+        {/* Step Navigation Pill Strip with right edge fade cue on mobile */}
+        <div className="relative mb-6 sm:mb-8">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 pr-8 scrollbar-none text-xs">
+            {FLOW_STEPS.map((step) => (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setActiveStep(step.id)}
+                className={`px-3.5 py-2 rounded-lg font-medium whitespace-nowrap transition-all text-xs cursor-pointer shrink-0 ${
+                  activeStep === step.id
+                    ? 'bg-blue-700 text-white shadow-2xs font-semibold'
+                    : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 hover:border-slate-300'
+                }`}
+              >
+                {step.short}
+              </button>
+            ))}
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 bottom-2 w-10 bg-gradient-to-l from-white to-transparent lg:hidden"
+          />
         </div>
 
         {/* Interactive CAD Display Box */}

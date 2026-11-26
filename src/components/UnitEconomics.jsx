@@ -6,29 +6,23 @@ import {
   ArrowRight, 
   Calendar 
 } from 'lucide-react';
-
-// Financial model constants (for 500ml Packaged Drinking Water in India)
-const COST_BREAKDOWN = [
-  { item: 'PET Preform (18g virgin resin)', cost: 1.15, pct: '57%' },
-  { item: 'Plastic Cap (28mm Alaska neck)', cost: 0.22, pct: '11%' },
-  { item: 'BOPP Roll-fed Label (Wrap-around)', cost: 0.15, pct: '7%' },
-  { item: 'Power, Water & Purification', cost: 0.18, pct: '9%' },
-  { item: 'Secondary LDPE Shrink Film', cost: 0.12, pct: '6%' },
-  { item: 'Direct Labor & Routine Spares', cost: 0.20, pct: '10%' },
-];
-
-const TOTAL_COST_PER_BOTTLE = COST_BREAKDOWN.reduce((acc, c) => acc + c.cost, 0); // ₹2.02
-const WHOLESALE_SELLING_PRICE = 4.80;
-const NET_MARGIN_PER_BOTTLE = WHOLESALE_SELLING_PRICE - TOTAL_COST_PER_BOTTLE; // ₹2.78
-const MONTHLY_WORKING_DAYS = 26;
+import {
+  WATER_500ML_COST_BREAKDOWN,
+  WATER_500ML_TOTAL_COST,
+  WATER_500ML_DEFAULT_WHOLESALE,
+  MONTHLY_WORKING_DAYS
+} from '../data/benchmarks';
 
 export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
   const [dailyVolume, setDailyVolume] = useState(25000);
+  const [wholesalePrice, setWholesalePrice] = useState(WATER_500ML_DEFAULT_WHOLESALE);
 
+  const netMarginPerBottle = Number((wholesalePrice - WATER_500ML_TOTAL_COST).toFixed(2));
+  const grossMarginPct = Math.round((netMarginPerBottle / wholesalePrice) * 100);
   const monthlyBottles = dailyVolume * MONTHLY_WORKING_DAYS;
-  const monthlyRevenueLakhs = ((monthlyBottles * WHOLESALE_SELLING_PRICE) / 100000).toFixed(1);
-  const monthlyProductionCostLakhs = ((monthlyBottles * TOTAL_COST_PER_BOTTLE) / 100000).toFixed(1);
-  const monthlyNetProfitLakhs = ((monthlyBottles * NET_MARGIN_PER_BOTTLE) / 100000).toFixed(1);
+  const monthlyRevenueLakhs = ((monthlyBottles * wholesalePrice) / 100000).toFixed(1);
+  const monthlyProductionCostLakhs = ((monthlyBottles * WATER_500ML_TOTAL_COST) / 100000).toFixed(1);
+  const monthlyNetProfitLakhs = ((monthlyBottles * netMarginPerBottle) / 100000).toFixed(1);
 
   return (
     <section id="economics" className={`${hideHeader ? 'py-4 lg:py-6' : 'py-16 lg:py-24 border-b border-slate-200'} bg-slate-50/70`}>
@@ -63,16 +57,16 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
             </div>
 
             <div className="space-y-2.5 text-xs">
-              {COST_BREAKDOWN.map((row, idx) => (
+              {WATER_500ML_COST_BREAKDOWN.map((row, idx) => (
                 <div 
                   key={idx}
                   className="flex justify-between items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-700"></span>
+                    <span className="w-2 h-2 rounded-full bg-blue-700 shrink-0"></span>
                     <span className="text-slate-800 font-semibold">{row.item}</span>
                   </div>
-                  <div className="flex items-center gap-3 font-mono">
+                  <div className="flex items-center gap-3 font-mono shrink-0">
                     <span className="text-slate-500 text-[11px] font-medium">{row.pct}</span>
                     <span className="text-slate-900 font-bold">₹{row.cost.toFixed(2)}</span>
                   </div>
@@ -83,22 +77,37 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
             {/* Total Cost Highlight */}
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-300 flex justify-between items-center">
               <div>
-                <span className="text-xs text-slate-500 block font-mono uppercase font-semibold">Total Manufacturing Cost</span>
+                <span className="text-xs text-slate-500 block font-mono uppercase font-semibold">Total Ex-Factory Cost</span>
                 <span className="text-xs text-slate-600">Ex-factory packed in shrink bundle</span>
               </div>
               <div className="text-2xl font-black font-mono text-slate-900">
-                ₹{TOTAL_COST_PER_BOTTLE.toFixed(2)}
+                ₹{WATER_500ML_TOTAL_COST.toFixed(2)}
               </div>
             </div>
 
-            <div className="flex justify-between items-center text-xs text-slate-700 pt-2 border-t border-slate-100">
-              <span className="font-medium">Avg. Wholesale Selling Price:</span>
-              <span className="font-mono font-bold text-slate-900 text-sm">₹{WHOLESALE_SELLING_PRICE.toFixed(2)} / Bottle</span>
+            {/* Editable Wholesale Benchmark Slider */}
+            <div className="pt-2 border-t border-slate-100 space-y-2">
+              <div className="flex justify-between items-center text-xs text-slate-700">
+                <label htmlFor="wholesale-rate-slider" className="font-medium">
+                  Assumed Wholesale Rate (Editable):
+                </label>
+                <span className="font-mono font-bold text-slate-900 text-sm">₹{wholesalePrice.toFixed(2)} / Bottle</span>
+              </div>
+              <input
+                id="wholesale-rate-slider"
+                type="range"
+                min={4.5}
+                max={6.5}
+                step={0.1}
+                value={wholesalePrice}
+                onChange={(e) => setWholesalePrice(Number(e.target.value))}
+                className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-700"
+              />
             </div>
 
             <div className="flex justify-between items-center text-xs text-slate-700">
-              <span className="font-bold text-slate-900">Net Production Margin per Bottle:</span>
-              <span className="font-mono font-extrabold text-blue-800 text-sm">₹{NET_MARGIN_PER_BOTTLE.toFixed(2)} (~58% Gross Margin)</span>
+              <span className="font-bold text-slate-900">Gross Margin per Bottle (Excl. Freight):</span>
+              <span className="font-mono font-extrabold text-blue-800 text-sm">₹{netMarginPerBottle.toFixed(2)} ({grossMarginPct}% Gross Margin)</span>
             </div>
           </div>
 
@@ -171,9 +180,9 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
             <div className="bg-blue-50 border border-blue-200 p-5 rounded-lg flex flex-col sm:flex-row justify-between items-center gap-4">
               <div>
                 <span className="text-xs text-blue-900 font-semibold block">
-                  Estimated Monthly Net Margin
+                  Estimated Monthly Operating Gross Margin
                 </span>
-                <span className="text-slate-600 text-xs">After all raw material, power, and labor costs</span>
+                <span className="text-slate-600 text-xs">Pre-freight, pre-GST gross surplus (@ ₹{netMarginPerBottle.toFixed(2)}/bottle)</span>
               </div>
               <div className="text-3xl font-black font-mono text-blue-800 whitespace-nowrap">
                 ₹{monthlyNetProfitLakhs} L<span className="text-xs font-normal text-slate-600 font-sans"> / mo</span>
@@ -183,18 +192,19 @@ export default function UnitEconomics({ onOpenQuote, hideHeader = false }) {
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
               <div className="font-bold text-slate-900 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-blue-700" />
-                Estimated Total Plant Payback Period:
+                Indicative Plant Payback Benchmark:
               </div>
               <p className="text-slate-600 leading-relaxed text-[11px]">
-                At this production rate, a standard 40 BPM or 60 BPM complete turnkey packaged drinking water plant typically recovers its full capital expenditure in <strong className="text-slate-900">6 to 9 months</strong> of steady commercial operation.
+                At 25,000+ bottles/day, plant capital expenditure is typically recovered in <strong className="text-slate-900">6 to 9 months</strong> of steady commercial distribution (depending on local distribution margin and working-capital cycle).
               </p>
             </div>
 
             <button
+              type="button"
               onClick={() => onOpenQuote('FINANCIAL-PLAN')}
-              className="w-full py-3.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="w-full py-3.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <span>Download Detailed Project Financial Model (PDF)</span>
+              <span>Request Custom Project Feasibility Report & Quotation</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

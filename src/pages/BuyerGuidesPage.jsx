@@ -5,6 +5,12 @@ import {
   Play,
   Phone
 } from 'lucide-react';
+import {
+  WATER_500ML_COST_BREAKDOWN,
+  WATER_500ML_TOTAL_COST,
+  WATER_500ML_DEFAULT_WHOLESALE,
+  WATER_500ML_DEFAULT_MARGIN
+} from '../data/benchmarks';
 import MetaSEO from '../components/MetaSEO';
 
 export default function BuyerGuidesPage({ onOpenQuote }) {
@@ -72,7 +78,7 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
             <span>REAL BUYER DECISION GUIDES • FACTORY SOURCED</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight mb-4">
-            Honest Numbers Before You Buy Machinery.
+            PET Blow Moulding & Water Plant Buyer Guides.
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Written directly from our shop-floor engineering data in Vasai, Maharashtra. No marketing fluff, no theoretical estimates—just real capital requirements, power loads, and operating costs.
@@ -129,9 +135,9 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Output Speed</span>
                   <span className="text-base sm:text-lg font-black text-slate-900 font-mono mt-0.5 block">
-                    1K vs 4.8K BPH
+                    1,200 vs 4,800 BPH
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Semi: 1,200 | Auto: 4,800 BPH</span>
+                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Semi S2: 1,200 | Auto A4: 4,800 BPH</span>
                 </div>
 
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
@@ -189,7 +195,7 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                     </tr>
                     <tr className="bg-slate-50 font-bold">
                       <td className="p-3 text-slate-900">Indicative Machine Cost</td>
-                      <td className="p-3 font-mono text-slate-900">₹3,50,000 - ₹4,80,000</td>
+                      <td className="p-3 font-mono text-slate-900">₹3,00,000 - ₹4,50,000</td>
                       <td className="p-3 font-mono text-blue-900">₹16,50,000 - ₹22,00,000</td>
                       <td className="p-3 text-blue-900">Low upfront barrier vs long-term automation</td>
                     </tr>
@@ -267,7 +273,7 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Output Speed</span>
                   <span className="text-base sm:text-lg font-black text-slate-900 font-mono mt-0.5 block">
-                    120 - 200 JPH
+                    90 - 140 JPH
                   </span>
                   <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Handles 650g - 750g 20L preforms</span>
                 </div>
@@ -275,15 +281,15 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Connected Power</span>
                   <span className="text-base sm:text-lg font-black text-blue-800 font-mono mt-0.5 block">
-                    ~38 kW Total
+                    ~49 kW Total
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">40 HP 3-Phase 415V connection</span>
+                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">24 kW blower + compressor & RO load</span>
                 </div>
 
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Complete Turnkey CapEx</span>
                   <span className="text-base sm:text-lg font-black text-slate-900 font-mono mt-0.5 block">
-                    ₹22,50,000
+                    ₹21.7L - ₹25.2L
                   </span>
                   <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Ex-factory Vasai turnkey package</span>
                 </div>
@@ -302,39 +308,39 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                   </thead>
                   <tbody className="divide-y divide-slate-200 font-sans">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-900">20L PET Jar Blow Moulding Machine</td>
-                      <td className="p-3">120 - 180 JPH (Handles 650g - 750g preforms)</td>
-                      <td className="p-3 font-mono">18 kW</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">₹7,20,000</td>
+                      <td className="p-3 font-semibold text-slate-900">20L PET Jar Blow Moulding Machine (VT-BLOW-JAR20)</td>
+                      <td className="p-3">90 - 140 JPH (Handles 650g - 750g preforms)</td>
+                      <td className="p-3 font-mono">24 kW</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">₹4,50,000 - ₹6,50,000</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-900">20-Bar Reciprocating High Pressure Air Compressor</td>
-                      <td className="p-3">30 CFM with air receiver tank and refrigerated dryer</td>
-                      <td className="p-3 font-mono">11 kW (15 HP)</td>
+                      <td className="p-3 font-semibold text-slate-900">25-32 Bar Reciprocating High Pressure Air Compressor</td>
+                      <td className="p-3">45 CFM with air receiver tank and refrigerated dryer</td>
+                      <td className="p-3 font-mono">15 kW (20 HP)</td>
                       <td className="p-3 font-mono font-bold text-slate-900">₹3,80,000</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">20L Jar Monoblock (Wash, Fill & Cap)</td>
-                      <td className="p-3">100 - 200 Jars/Hour automated SS 304 monoblock</td>
+                      <td className="p-3">100 - 200 Jars/Hour automated SS304 monoblock</td>
                       <td className="p-3 font-mono">3.5 kW</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">₹5,50,000</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">₹6,50,000</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-slate-900">Commercial RO Water Treatment Plant</td>
-                      <td className="p-3">1,000 LPH output with Sand, Carbon & Micron polishing</td>
-                      <td className="p-3 font-mono">3.0 kW</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">₹3,20,000</td>
+                      <td className="p-3">2,000 LPH output with Sand, Carbon & Micron polishing</td>
+                      <td className="p-3 font-mono">3.5 kW</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">₹3,40,000</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-900">In-House BIS IS:14543 Testing Laboratory</td>
+                      <td className="p-3 font-semibold text-slate-900">In-House BIS IS:14543 Testing Laboratory (VT-LAB-BIS)</td>
                       <td className="p-3">Laminar Air Flow, Autoclave, Incubator, Chemical Glassware</td>
-                      <td className="p-3 font-mono">2.5 kW</td>
-                      <td className="p-3 font-mono font-bold text-slate-900">₹2,80,000</td>
+                      <td className="p-3 font-mono">3.0 kW</td>
+                      <td className="p-3 font-mono font-bold text-slate-900">₹3,50,000 - ₹5,00,000</td>
                     </tr>
                     <tr className="bg-slate-50 font-bold">
-                      <td className="p-3 text-blue-900" colSpan="2">Complete Turnkey 20L Plant Package (Ex-Factory)</td>
-                      <td className="p-3 font-mono text-blue-900">~38 kW</td>
-                      <td className="p-3 font-mono text-blue-900 text-sm">₹22,50,000</td>
+                      <td className="p-3 text-blue-900" colSpan="2">Complete Turnkey 20L Plant Package (Ex-Factory Range)</td>
+                      <td className="p-3 font-mono text-blue-900">~49 kW</td>
+                      <td className="p-3 font-mono text-blue-900 text-sm">₹21,70,000 - ₹25,20,000</td>
                     </tr>
                   </tbody>
                 </table>
@@ -418,71 +424,45 @@ export default function BuyerGuidesPage({ onOpenQuote }) {
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Direct Cost / 500ml Bottle</span>
                   <span className="text-base sm:text-lg font-black text-emerald-700 font-mono mt-0.5 block">
-                    ₹2.55 / Bottle
+                    ₹{WATER_500ML_TOTAL_COST.toFixed(2)} / Bottle
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Preform + Cap + Label + Power + Water</span>
+                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Preform + Cap + BOPP + Power + Shrink + Labor</span>
                 </div>
 
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Wholesale Dispatch Price</span>
+                  <span className="text-[10px] text-slate-500 uppercase font-mono block font-semibold">Wholesale Dispatch Benchmark</span>
                   <span className="text-base sm:text-lg font-black text-blue-800 font-mono mt-0.5 block">
-                    ₹4.50 - ₹5.50
+                    ₹{WATER_500ML_DEFAULT_WHOLESALE.toFixed(2)} (Range ₹4.80–₹6.50)
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">Gross Margin: ₹1.95 - ₹2.95 / bottle</span>
+                  <span className="text-[11px] text-slate-500 font-mono mt-0.5 block">
+                    Gross Margin: ₹{WATER_500ML_DEFAULT_MARGIN.toFixed(2)} / bottle (Excl. freight)
+                  </span>
                 </div>
               </div>
 
-              {/* 3. Standardized Cost Breakdown Table */}
+              {/* 3. Standardized Cost Breakdown Table (Synced SSoT with /roi) */}
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left border border-slate-200 rounded-xl">
                   <thead className="bg-slate-100 font-mono text-slate-700 uppercase">
                     <tr>
                       <th className="p-3">Cost Component</th>
                       <th className="p-3">Engineering Specification</th>
-                      <th className="p-3">Material Standard</th>
+                      <th className="p-3">Share</th>
                       <th className="p-3 text-right">Cost Per Bottle (₹)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 font-sans">
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">PET Preform</td>
-                      <td className="p-3">11.5 gram (28mm PCO 1881 short-neck)</td>
-                      <td className="p-3">Virgin Food-Grade Resin @ ₹125/kg</td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">₹1.44</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Plastic Cap</td>
-                      <td className="p-3">28mm 1-piece with tamper evident ring</td>
-                      <td className="p-3">Food Grade HDPE / PP</td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">₹0.35</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">BOPP Roll Label</td>
-                      <td className="p-3">Pearlized / metallic printed roll film</td>
-                      <td className="p-3">Hot-Melt Cut & Stack Application</td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">₹0.22</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Water Treatment & Disinfection</td>
-                      <td className="p-3">RO filtration, micron polishing, ozone dosing</td>
-                      <td className="p-3">Borehole Raw Water</td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">₹0.08</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Power & Compressed Air</td>
-                      <td className="p-3">Compressor, blower, chiller, conveyor power</td>
-                      <td className="p-3">65 kW industrial connected load</td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">₹0.16</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-semibold text-slate-900">Secondary Packaging (Shrink Film)</td>
-                      <td className="p-3">LDPE film bundle for 24-bottle matrix</td>
-                      <td className="p-3">Automated Secondary Wrapper</td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">₹0.30</td>
-                    </tr>
+                    {WATER_500ML_COST_BREAKDOWN.map((row) => (
+                      <tr key={row.item}>
+                        <td className="p-3 font-semibold text-slate-900">{row.item}</td>
+                        <td className="p-3">{row.spec}</td>
+                        <td className="p-3 font-mono text-slate-600">{row.pct}</td>
+                        <td className="p-3 text-right font-mono font-bold text-slate-900">₹{row.cost.toFixed(2)}</td>
+                      </tr>
+                    ))}
                     <tr className="bg-slate-50 font-bold">
-                      <td className="p-3 text-emerald-950" colSpan="3">TOTAL DIRECT MANUFACTURING COST (500ml)</td>
-                      <td className="p-3 text-right font-mono text-sm text-emerald-700">₹2.55</td>
+                      <td className="p-3 text-emerald-950" colSpan="3">TOTAL EX-FACTORY MANUFACTURING COST (500ml)</td>
+                      <td className="p-3 text-right font-mono text-sm text-emerald-700">₹{WATER_500ML_TOTAL_COST.toFixed(2)}</td>
                     </tr>
                   </tbody>
                 </table>

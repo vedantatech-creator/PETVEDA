@@ -15,7 +15,7 @@ const routesToTest = [
   '/machine/VT-BLOW-A4',
   '/machine/vedanta-v-blow-a2-fully-automatic-pet-blow-moulding-machine-2-cavity',
   '/machine/VT-BLOW-S2-AD',
-  '/machine/vedanta-v-turnkey-60bpm-complete-mineral-water-bottling-plant-60-bpm',
+  '/machine/vedanta-complete-turnkey-packaged-drinking-water-plant-60-bpm-3600-bph',
   '/turnkey',
   '/plant-layout',
   '/calculator',
@@ -83,6 +83,9 @@ async function runTests() {
       const html = renderToString(appJsx);
       if (!html || html.length < 100) {
         throw new Error(`Output too short: ${html?.length || 0} bytes`);
+      }
+      if (!route.includes('unknown') && !route.includes('INVALID') && html.includes('Machine Model Not Found')) {
+        throw new Error(`Valid route falsely rendered Machine Model Not Found fallback`);
       }
       console.log(`PASS [${route}] rendered ${html.length} bytes`);
       passed++;

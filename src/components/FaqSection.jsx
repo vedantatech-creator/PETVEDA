@@ -4,20 +4,27 @@ import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { VEDANTA_FAQS } from '../data/faqs';
 
-export default function FaqSection({ onOpenQuote, limit }) {
+export default function FaqSection({ onOpenQuote, limit, preferredCategories, hideContactLink = false }) {
   const [openIndex, setOpenIndex] = useState(0);
 
-  const displayFaqs = limit ? VEDANTA_FAQS.slice(0, limit) : VEDANTA_FAQS;
+  const orderedFaqs = preferredCategories?.length
+    ? [
+        ...VEDANTA_FAQS.filter((f) => preferredCategories.includes(f.category)),
+        ...VEDANTA_FAQS.filter((f) => !preferredCategories.includes(f.category))
+      ]
+    : VEDANTA_FAQS;
+
+  const displayFaqs = limit ? orderedFaqs.slice(0, limit) : orderedFaqs;
 
   const toggleAccordion = (index) => {
     setOpenIndex(openIndex === index ? -1 : index);
   };
 
   return (
-    <section className="py-14 sm:py-24 bg-white border-t border-slate-200">
+    <section className="py-12 sm:py-16 bg-white border-t border-slate-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4 border border-slate-200">
             <HelpCircle className="w-3.5 h-3.5 text-blue-700" />
             Engineering & Project FAQ
@@ -98,22 +105,25 @@ export default function FaqSection({ onOpenQuote, limit }) {
               Speak with a Vedanta senior packaging engineer for custom mold design or turn-key line sizing.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
-            {onOpenQuote && (
-              <button
-                onClick={() => onOpenQuote()}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
-              >
-                Request Plant Proposal
-              </button>
-            )}
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors"
-            >
-              Contact Engineering <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
+              {onOpenQuote && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote()}
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
+                >
+                  Request Plant Quote
+                </button>
+              )}
+              {!hideContactLink && (
+                <Link
+                  to="/contact"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  Contact Engineering <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
+            </div>
         </div>
       </div>
     </section>

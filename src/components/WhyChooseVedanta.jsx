@@ -12,55 +12,57 @@ const PILLARS = [
   {
     icon: Factory,
     title: 'Direct Vasai OEM Manufacturer',
-    subtitle: 'Zero Middlemen Markup',
-    desc: 'All machines are machined, assembled, and trial-tested in our Vasai Virar factory. You buy directly from the manufacturer with 100% genuine replacement parts and direct factory accountability.'
+    subtitle: 'Factory-Tested Trial Runs',
+    desc: 'All machines are machined, assembled, and trial-tested at our Vasai Virar workshop. You purchase directly from the builder with OEM warranty backing and standard spares inventory.'
   },
   {
     icon: Cpu,
     title: 'High-Efficiency Servo Architecture',
-    subtitle: '25% Electrical & Air Savings',
-    desc: 'Servo-electric preform stepping and mechanical clamping eliminate parting-line flash while our integrated high-pressure air recovery unit reduces compressor running costs by up to 25%.'
+    subtitle: 'Up to 25% Air Recovery',
+    desc: 'Servo-electric preform stepping and toggle clamping reduce parting-line flash while optional high-pressure air recovery circuits reuse exhaust air for low-pressure cylinders.'
   },
   {
     icon: ShieldCheck,
-    title: 'Guaranteed BIS IS:14543 Compliance',
-    subtitle: '100% Inspection Pass Record',
-    desc: 'We supply certified chemical and microbiological laboratory setups, hygienic cleanroom partitioning layouts, and standard operating procedures to guarantee your ISI mark license approval.'
+    title: 'BIS IS:14543 Inspection Readiness',
+    subtitle: 'Laboratory & Cleanroom Scope',
+    desc: 'We supply NABL-calibrated laboratory packages, food-grade SS304/SS316 fluid paths, cleanroom zoning layouts, and documentation templates aligned with BIS auditing requirements.'
   },
   {
     icon: Truck,
-    title: 'Pan-India Field Engineering & Spares',
-    subtitle: '24-48 Hour On-Site Support',
-    desc: 'Dedicated field engineers stationed across Maharashtra, Gujarat, North, and South India ensure fast plant erection, calibration, operator training, and lifetime preventative maintenance.'
+    title: 'Pan-India Field Commissioning',
+    subtitle: 'Supervised Installation & Spares',
+    desc: 'Scheduled engineer dispatch covers machine alignment, plumbing, operator SOP training, and telephone/video diagnostics across Maharashtra, Gujarat, North, and South India.'
   }
 ];
 
 const SPECS_LIST = [
   'Food Grade SS304/SS316 Product Contact Components',
-  'Delta / Schneider Touchscreen PLC with Remote Diagnostics',
-  'Festo / SMC Pneumatic Valves & Hydro-Pneumatic Clamping',
-  'Hard-Chrome Plated High-Tensile Tie Bars & CNC Machined Platens',
+  'Delta / Schneider Touchscreen PLC Controls',
+  'Festo / SMC / Mercury Industrial Pneumatic Valves',
+  'Hard-Chrome Plated High-Tensile Tie Bars & Ground Platens',
   'Modular Quick-Change Mould Bed (< 25 Mins Format Swap)',
-  '12-Month Comprehensive On-Site Warranty Coverage'
+  '12-Month Comprehensive OEM Warranty Coverage'
 ];
 
-export default function WhyChooseVedanta({ onOpenQuote }) {
+export default function WhyChooseVedanta({ onOpenQuote, hideHeader = false }) {
   return (
-    <section id="why-vedanta" className="py-16 lg:py-24 bg-slate-50/70 border-b border-slate-200">
+    <section id="why-vedanta" className="py-12 lg:py-16 bg-slate-50/70 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
-            <Award className="w-3.5 h-3.5 text-blue-700" />
-            <span>The Vedanta Engineering Standard</span>
+        {!hideHeader && (
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
+              <Award className="w-3.5 h-3.5 text-blue-700" />
+              <span>The Vedanta Engineering Standard</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+              Why Commercial Bottlers Choose Vedanta Technologies
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              Engineered in Vasai, Maharashtra with heavy-duty structural steel, precision servo mechanics, and food-grade stainless contact parts.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-            Why Commercial Bottlers Choose Vedanta Technologies
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            Engineered in Vasai, Maharashtra with heavy-duty structural steel, precision servo mechanics, and food-grade stainless contact parts for decades of continuous operation.
-          </p>
-        </div>
+        )}
 
         {/* 4 Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
